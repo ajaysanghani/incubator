@@ -1,0 +1,28 @@
+{
+  "name": "incubator",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Incubator.in — community-driven startup ecosystem platform",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @incubator/web dev",
+    "build": "pnpm --filter @incubator/web build",
+    "start": "pnpm --filter @incubator/web start",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter @incubator/web test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "pnpm format:check && pnpm typecheck && pnpm test",
+    "sync": "pnpm --filter @incubator/sync sync"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "prettier": "3.9.10",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

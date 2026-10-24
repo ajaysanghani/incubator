@@ -1,0 +1,36 @@
+import Link from 'next/link';
+
+export function SiteHeader({ demo }: { demo: boolean }) {
+  return (
+    <header className="border-b border-line bg-white">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-white focus:px-3 focus:py-2"
+      >
+        Skip to content
+      </a>
+      {demo && (
+        <p className="bg-amber-100 px-4 py-1.5 text-center text-sm text-amber-950">
+          Demo mode — every organization shown is fictional sample data.
+        </p>
+      )}
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+        <Link href="/" className="text-lg font-semibold tracking-tight text-ink">
+          Incubator<span className="text-brand">.in</span>
+        </Link>
+        <nav aria-label="Primary">
+          <ul className="flex items-center gap-1 text-sm font-medium">
+            <li>
+              <Link
+                href="/organizations"
+                className="rounded-md px-3 py-2 text-muted hover:bg-canvas hover:text-ink"
+              >
+                Organizations
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}

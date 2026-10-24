@@ -15,6 +15,7 @@ All four databases are empty.
 ## Verdict
 
 The structure is solid:
+
 - Owners are person properties.
 - Every database has an auto ID.
 - Prospects uses the exact 8 pipeline stages.
@@ -26,16 +27,17 @@ The structure is solid:
 
 ## Applied today
 
-| Database | Change |
-| --- | --- |
-| All four | Relations made **two-way**. Organization, Person and Prospect pages now show their linked interactions, prospects and people. |
-| Prospects | Renamed Opportunity → **Prospect** (title, ID). This avoids a clash with the *Opportunities & Grants* directory. "Opportunity Type" was replaced by **Relationship Category**, which holds the 10 relationship categories. Added: Other People, Related Startup, Objective, Lead Source, Potential Impact, Expected Decision Date, Outcome, Closed/Paused Reason, CRM Tags, **Last Interaction** (rollup), Next Action Overdue, Days Since Last Interaction. |
-| Interactions | Opportunity → **Prospect**. Added a Follow-up type, **Follow-up Status** (Open / Done / Not Needed), Decisions, Source/Attachment, and a Follow-up Overdue formula. |
-| People & Contacts | Added: Startups (founders/team), Display Name, Headline, Short Bio, **Publish Contact Consent**, Consent Recorded On, **Normalized Email** (for duplicate checks), **Possible Duplicate Of**, Team Formation Interest, CRM Tags. |
-| Organizations | Organization Type changed to **multi-select** with 16 types. Added: Startups, Primary Contact (relation), Aliases, Description, Logo, Slug, Operating Regions, Public Contact URL, **Listing Status**, Data Source, Reverification Due, CRM Tags, Last Interaction (rollup). |
-| Startup Directory | Gained reverse relations: Organization, Founders & Team, CRM Prospects. *These are team-only links and the public projection must exclude them.* |
+| Database          | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| All four          | Relations made **two-way**. Organization, Person and Prospect pages now show their linked interactions, prospects and people.                                                                                                                                                                                                                                                                                                                                |
+| Prospects         | Renamed Opportunity → **Prospect** (title, ID). This avoids a clash with the _Opportunities & Grants_ directory. "Opportunity Type" was replaced by **Relationship Category**, which holds the 10 relationship categories. Added: Other People, Related Startup, Objective, Lead Source, Potential Impact, Expected Decision Date, Outcome, Closed/Paused Reason, CRM Tags, **Last Interaction** (rollup), Next Action Overdue, Days Since Last Interaction. |
+| Interactions      | Opportunity → **Prospect**. Added a Follow-up type, **Follow-up Status** (Open / Done / Not Needed), Decisions, Source/Attachment, and a Follow-up Overdue formula.                                                                                                                                                                                                                                                                                          |
+| People & Contacts | Added: Startups (founders/team), Display Name, Headline, Short Bio, **Publish Contact Consent**, Consent Recorded On, **Normalized Email** (for duplicate checks), **Possible Duplicate Of**, Team Formation Interest, CRM Tags.                                                                                                                                                                                                                             |
+| Organizations     | Organization Type changed to **multi-select** with 16 types. Added: Startups, Primary Contact (relation), Aliases, Description, Logo, Slug, Operating Regions, Public Contact URL, **Listing Status**, Data Source, Reverification Due, CRM Tags, Last Interaction (rollup).                                                                                                                                                                                 |
+| Startup Directory | Gained reverse relations: Organization, Founders & Team, CRM Prospects. _These are team-only links and the public projection must exclude them._                                                                                                                                                                                                                                                                                                             |
 
 **New views:**
+
 - Prospects: My Prospects · Overdue Next Actions · Due This Week · High Priority · Stale Relationships
 - Interactions: Overdue Follow-ups · Upcoming Follow-ups (7 days)
 - Organizations: Recently Updated · Needs Reverification
@@ -45,14 +47,14 @@ The view API can't filter on formula or rollup values. To get a hard 30-day cut-
 
 ## Needs approval (removes or merges something)
 
-| # | Change | Why |
-| --- | --- | --- |
-| A1 | **Archive the empty `Incubators` and `People & Mentors` databases.** Move Incubators' program fields into `Accelerator Programs`, renamed **Programs**, with Provider becoming a relation to Organizations. | There are now two org masters and two people masters. Both old databases are empty, so archiving loses nothing. |
-| A2 | Rename `Organizations CRM` → **Organizations** and `People & Contacts` → **People** | They are the masters for the directory too, not just the CRM. Public exposure goes through the projection, never Notion directly. |
-| A3 | Drop text fields superseded today: Orgs `Primary Contact Name/Email`; Prospects `Last Contacted`; Interactions `Follow-up Required` | Each has been replaced by a relation, rollup or status. Keeping both invites drift. |
-| A4 | Remove the **"Submit an Opportunity" form on Prospects** | It's a public intake into a private CRM database. Public "suggest an opportunity" should write to Opportunities & Grants. |
-| A5 | Move the 4 CRM databases into a **restricted teamspace** (Notion UI only) | Internal Notes, phones, emails and outreach history must be team-only. |
-| A6 | **Affiliations** database: defer | For now, People → Organization plus Position covers it. Add Affiliations when role history or multiple roles are needed. |
+| #   | Change                                                                                                                                                                                                      | Why                                                                                                                               |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| A1  | **Archive the empty `Incubators` and `People & Mentors` databases.** Move Incubators' program fields into `Accelerator Programs`, renamed **Programs**, with Provider becoming a relation to Organizations. | There are now two org masters and two people masters. Both old databases are empty, so archiving loses nothing.                   |
+| A2  | Rename `Organizations CRM` → **Organizations** and `People & Contacts` → **People**                                                                                                                         | They are the masters for the directory too, not just the CRM. Public exposure goes through the projection, never Notion directly. |
+| A3  | Drop text fields superseded today: Orgs `Primary Contact Name/Email`; Prospects `Last Contacted`; Interactions `Follow-up Required`                                                                         | Each has been replaced by a relation, rollup or status. Keeping both invites drift.                                               |
+| A4  | Remove the **"Submit an Opportunity" form on Prospects**                                                                                                                                                    | It's a public intake into a private CRM database. Public "suggest an opportunity" should write to Opportunities & Grants.         |
+| A5  | Move the 4 CRM databases into a **restricted teamspace** (Notion UI only)                                                                                                                                   | Internal Notes, phones, emails and outreach history must be team-only.                                                            |
+| A6  | **Affiliations** database: defer                                                                                                                                                                            | For now, People → Organization plus Position covers it. Add Affiliations when role history or multiple roles are needed.          |
 
 ## Next steps
 
@@ -70,7 +72,7 @@ The view API can't filter on formula or rollup values. To get a hard 30-day cut-
 
 - **A5:** The whole Incubator.in workspace page, with all 15 databases, the CRM guide and the archive, now lives in the **Incubator** teamspace under Teamspace Home. Relations and views were kept.
 - **A1:**
-  - `Incubators` and `People & Mentors` were moved to the *Archive — Deprecated Databases* page. They are kept, not deleted.
+  - `Incubators` and `People & Mentors` were moved to the _Archive — Deprecated Databases_ page. They are kept, not deleted.
   - `Accelerator Programs` was renamed **Programs**. It gained Provider (a relation to Organizations), Startups, Program Type, Application Window, Program URL and Last Application Check. The old text `Provider` field was dropped.
 - **A2:** `Organizations CRM` → **Organizations**; `People & Contacts` → **People**.
 - **A3:** Dropped Orgs `Primary Contact Name/Email`, Prospects `Last Contacted` and Interactions `Follow-up Required`. All were empty.

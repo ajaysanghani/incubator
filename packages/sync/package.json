@@ -1,0 +1,21 @@
+{
+  "name": "@incubator/sync",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "sync": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@incubator/core": "workspace:*",
+    "@incubator/notion": "workspace:*",
+    "@supabase/supabase-js": "2.118.0"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15"
+  }
+}
