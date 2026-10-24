@@ -13,8 +13,7 @@
   },
   "dependencies": {
     "@incubator/core": "workspace:*",
-    "@incubator/sync": "workspace:*",
-    "@supabase/supabase-js": "2.118.0",
+    "@incubator/notion": "workspace:*",
     "next": "15.5.28",
     "react": "19.1.10",
     "react-dom": "19.1.10",

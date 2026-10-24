@@ -1,17 +1,18 @@
 # Incubator.in — repo rules
 
-Read [docs/runbook.md](docs/runbook.md) before touching sync, env or deploy.
+Read [docs/runbook.md](docs/runbook.md) before touching data loading, env or deploy.
 
 ## Non-negotiables
 
-1. **Notion is the system of record** for directory and CRM data. Postgres holds a rebuildable
-   projection only. Never write directory data to Postgres outside the sync.
-2. **Allowlist, don't blocklist.** The sync reads only the properties in
+1. **Notion is the only data store.** The site reads Notion server-side through a cached snapshot
+   (`apps/web/lib/repo.ts`). No database until a feature genuinely needs one (accounts, team
+   formation) — that requires a written decision first.
+2. **Allowlist, don't blocklist.** The site reads only the properties in
    `packages/notion/src/schema-map.ts`. CRM fields (internal notes, owner, tags, contacts,
    prospects, interactions) must never be added there.
 3. **Public = Published + consent.** `isPubliclyListable()` in `packages/core` is the single rule.
    Profile consent never implies consent to publish contact details.
-4. **Every new table ships with RLS and a negative test** in `packages/db/src/rls.test.ts`.
+4. **Notion token is server-only.** Never import `@incubator/notion` into a client component.
 5. **Validate untrusted input with Zod** (`packages/core`). Query params included.
 6. **No secrets or service-role keys in client code.** Only `NEXT_PUBLIC_*` reaches the browser.
 7. **Demo data is fictional** and never used in production (`getRepo()` enforces it).

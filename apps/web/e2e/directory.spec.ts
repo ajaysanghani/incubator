@@ -67,10 +67,12 @@ test('demo deployments are not indexable', async ({ request }) => {
   expect(robots).toMatch(/Disallow: \/$/m);
 });
 
-test('the sync endpoint rejects unauthenticated calls', async ({ request }) => {
-  expect((await request.get('/api/cron/sync')).status()).toBe(401);
+test('the revalidate endpoint rejects unauthenticated calls', async ({ request }) => {
+  expect((await request.post('/api/revalidate')).status()).toBe(401);
   expect(
-    (await request.get('/api/cron/sync', { headers: { authorization: 'Bearer wrong' } })).status(),
+    (
+      await request.post('/api/revalidate', { headers: { authorization: 'Bearer wrong' } })
+    ).status(),
   ).toBe(401);
 });
 

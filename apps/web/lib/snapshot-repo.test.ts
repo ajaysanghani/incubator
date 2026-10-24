@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { DemoRepo } from './demo-repo';
+import { DEMO_ORGANIZATIONS, DEMO_SECTORS } from './demo-data';
+import { SnapshotRepo } from './snapshot-repo';
 import { jsonLdScript } from './seo';
 import { getRepo } from './repo';
 
-const repo = new DemoRepo();
+const repo = new SnapshotRepo(
+  async () => ({ organizations: DEMO_ORGANIZATIONS, sectors: DEMO_SECTORS }),
+  true,
+);
 const q = (patch: object) => ({
   page: 1,
   q: undefined,
@@ -13,7 +17,7 @@ const q = (patch: object) => ({
   ...patch,
 });
 
-describe('DemoRepo', () => {
+describe('SnapshotRepo', () => {
   it('searches across name, alias, description and place', async () => {
     expect((await repo.listOrganizations(q({ q: 'DSI' }))).items.map((o) => o.slug)).toEqual([
       'deccan-seedworks',

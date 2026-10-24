@@ -3,59 +3,55 @@
 ## Architecture
 
 ```
-Notion (Incubator teamspace)  ──sync (15 min incremental, nightly full)──▶  Supabase Postgres
-  Organizations, People,                                                    organizations (public projection)
-  Prospects, Interactions, …                                                taxonomy_nodes
-  Ecosystem Taxonomy                                                        sync_runs / sync_errors / sync_state
-                                                                                   │ anon key + RLS
-                                                                                   ▼
-                                                                         Next.js (Vercel) public site
+Notion (Incubator teamspace, closed)
+  Organizations, Ecosystem Taxonomy  ──read-only API, server side──▶  Next.js on Vercel
+  People, Prospects, Interactions (never read by the site)            cached snapshot (5 min)
 ```
 
-- The sync reads **only** allowlisted Organization fields and writes a row **only** when
-  `Listing Status = Published` **and** `Public Listing Consent` is ticked. Unpublishing, losing
-  consent or trashing a page removes the row on the next run (incremental for edits, nightly full
-  reconcile for deletions).
-- Writes are idempotent: upsert on `notion_page_id`, skipped when the content hash is unchanged.
-- The Notion client serialises requests (~3 req/s), retries 429/5xx with backoff and honours
-  `Retry-After`, paginates queries, and fetches relations with more than 25 items in full.
+There is no database. On a cache miss the server reads Notion (published + consented
+Organizations, active taxonomy), checks every row against `isPubliclyListable()`, keeps only the
+allowlisted public fields, and caches the result in Next.js's data cache for 5 minutes (tag
+`directory`). Visitors are always served from the cache, so Notion's rate limit (~3 req/s) is
+never hit by traffic. Edits appear within 5 minutes, or immediately via `POST /api/revalidate`.
+
+The Notion client serialises requests, retries 429/5xx honouring `Retry-After`, paginates, and
+fetches relations with more than 25 items in full. Rows that fail validation are skipped and logged
+(`[directory] skipped record` in Vercel logs).
+
+### Why no database (decision, 2026-10-24)
+
+Notion is already the system of record and the directory is small (hundreds to low thousands of
+records), so an in-memory snapshot gives fast search and filtering without a second store to sync.
+Revisit when any of these arrive: user accounts and roles, team-formation matching, messaging, or
+more than ~2,000 listings (the cached snapshot nears the 2 MB data-cache item limit).
 
 ## One-time setup
 
-1. **Notion integration:** create an internal integration (read content only) and share **only** the
-   _Incubator.in — Startup Ecosystem Workspace_ page with it. Put the token in `NOTION_TOKEN`.
-2. **Supabase:** create a project (separate from SevaPremi). Apply migrations:
-   `supabase link --project-ref <ref> && supabase db push`.
-3. **Vercel:** import the repo with root `apps/web`. Set env vars from `.env.example`
-   (production + preview). Never set `DEMO_DATA` in production.
-4. **GitHub:** repo variable `SITE_URL` and secret `CRON_SECRET` (same value as in Vercel) for
-   `.github/workflows/sync.yml`.
-5. **Teamspace access:** set the Incubator teamspace to _Closed_ or _Private_ in Notion settings.
+1. **Notion integration:** notion.so/profile/integrations → New internal integration →
+   capabilities: _Read content_ only. Copy the token. Then on the _Incubator.in — Startup Ecosystem
+   Workspace_ page: ••• → Connections → add the integration (child databases inherit access).
+2. **Vercel:** Add New → Project → import `ajaysanghani/incubator` → Root Directory `apps/web`.
+   Env vars: `NOTION_TOKEN`, `NOTION_DS_ORGANIZATIONS`, `NOTION_DS_TAXONOMY`,
+   `NEXT_PUBLIC_SITE_URL`, `REVALIDATE_SECRET`. Never set `DEMO_DATA` in production.
+3. **Domain:** add `incubator.in` in Vercel → Domains, then update `NEXT_PUBLIC_SITE_URL`.
 
-## Operating the sync
+## Operations
 
-| Task                   | How                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| Run now                | GitHub → Actions → _Notion sync_ → Run workflow (mode `full` to reconcile)      |
-| Run locally            | `pnpm sync` (incremental) or `pnpm sync -- --full` with env vars set            |
-| Check health           | `select * from sync_runs order by started_at desc limit 20;`                    |
-| See failing records    | `select * from sync_errors where resolved_at is null order by created_at desc;` |
-| Rebuild the projection | `truncate organizations; delete from sync_state;` then run a full sync          |
-
-A record that fails mapping is logged in `sync_errors` and skipped; the rest of the run continues.
-Fix the record in Notion, then set `resolved_at` once the next run succeeds.
+| Task                       | How                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------ |
+| Publish a listing          | In Notion: Listing Status = Published **and** tick Public Listing Consent                  |
+| Unpublish / remove         | Change Listing Status or untick consent; gone within 5 min (or revalidate)                 |
+| Push edits live now        | `curl -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" https://<site>/api/revalidate` |
+| See skipped/broken records | Vercel → Logs, search `[directory] skipped record`                                         |
 
 ## Known limits
 
-- Notion-hosted logo files are skipped (their URLs expire). Use an external logo URL until the
-  storage copy step exists.
-- Renaming or deactivating a taxonomy node reaches organization rows on the nightly full sync.
+- Notion-hosted logo files are skipped (their URLs expire). Use an external logo URL for now.
 - View filters can't target formula/rollup values via the API; "Stale Relationships" needs its
   30-day filter added in the Notion UI.
 
 ## Privacy
 
-- Public tables contain only published, consented, allowlisted fields. Visitors use the anon key;
-  RLS denies writes and all access to sync tables (tested in `packages/db`).
-- Correction or removal request: edit/unpublish in Notion; the row disappears on the next run.
-  For erasure, also delete the Notion page and run a full sync.
+- The site reads only allowlisted Organization fields and the taxonomy. CRM databases (People,
+  Prospects, Interactions) are never queried.
+- Erasure: delete or unpublish the Notion page, then revalidate.
