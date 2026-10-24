@@ -65,3 +65,16 @@ The view API can't filter on formula or rollup values. To get a hard 30-day cut-
 3. **Me (repo):**
    - Scaffold the pnpm/Next.js monorepo: Notion schema map (server-only), sync worker (Notion → Postgres projection), Supabase schema, CI.
    - First public route: Organizations directory, showing Published + consented records only.
+
+## Update: approvals applied (2026-10-24)
+
+- **A5:** The whole Incubator.in workspace page, with all 15 databases, the CRM guide and the archive, now lives in the **Incubator** teamspace under Teamspace Home. Relations and views were kept.
+- **A1:**
+  - `Incubators` and `People & Mentors` were moved to the *Archive — Deprecated Databases* page. They are kept, not deleted.
+  - `Accelerator Programs` was renamed **Programs**. It gained Provider (a relation to Organizations), Startups, Program Type, Application Window, Program URL and Last Application Check. The old text `Provider` field was dropped.
+- **A2:** `Organizations CRM` → **Organizations**; `People & Contacts` → **People**.
+- **A3:** Dropped Orgs `Primary Contact Name/Email`, Prospects `Last Contacted` and Interactions `Follow-up Required`. All were empty.
+- **A4:** The Prospects "Submit an Opportunity" form is **closed** and renamed. Notion's API can't delete views, so delete it in the UI if you want it gone.
+- The workspace page's database list was updated to match.
+
+**Still manual:** in the teamspace settings, set access to **Closed or Private**, so other workspace members can't join and read the CRM.
