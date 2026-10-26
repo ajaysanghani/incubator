@@ -42,6 +42,7 @@ more than ~2,000 listings (the cached snapshot nears the 2 MB data-cache item li
 | Publish a listing          | In Notion: Listing Status = Published **and** tick Public Listing Consent                  |
 | Unpublish / remove         | Change Listing Status or untick consent; gone within 5 min (or revalidate)                 |
 | Push edits live now        | `curl -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" https://<site>/api/revalidate` |
+| Apply env/setting changes  | Vercel only reads them at build: Deployments → ⋯ → Redeploy, or push to `main`             |
 | See skipped/broken records | Vercel → Logs, search `[directory] skipped record`                                         |
 
 ## Known limits
