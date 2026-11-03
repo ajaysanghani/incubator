@@ -7,11 +7,12 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const repo = getRepo();
-  if (repo.isDemo) return [{ url: `${base}/` }];
+  if (repo.isDemo) return [{ url: `${base}/` }, { url: `${base}/ecosystem` }];
   const [orgs, sectors] = await Promise.all([repo.listAllSlugs(), repo.listSectors()]);
   return [
     { url: `${base}/`, changeFrequency: 'daily', priority: 1 },
     { url: `${base}/organizations`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${base}/ecosystem`, changeFrequency: 'monthly', priority: 0.5 },
     ...sectors
       .filter((s) => s.facet === 'Sector')
       .map((s) => ({

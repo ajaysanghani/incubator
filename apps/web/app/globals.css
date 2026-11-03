@@ -22,3 +22,14 @@
     outline-offset: 2px;
   }
 }
+
+/* @sasarjan/web-core tokens, mapped to the theme above */
+:root {
+  --swc-text: var(--color-ink);
+  --swc-muted: var(--color-muted);
+  --swc-accent: var(--color-brand);
+  --swc-focus: var(--color-brand);
+  --swc-border: var(--color-line);
+  --swc-surface: var(--color-canvas);
+  --swc-footer-bg: #fff;
+}

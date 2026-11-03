@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import '@sasarjan/web-core/styles.css';
 import './globals.css';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
