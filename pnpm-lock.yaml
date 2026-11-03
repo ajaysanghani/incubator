@@ -29,6 +29,9 @@ importers:
       '@incubator/notion':
         specifier: workspace:*
         version: link:../../packages/notion
+      '@sasarjan/web-core':
+        specifier: 0.1.1
+        version: 0.1.1(react-dom@19.1.10(react@19.1.10))(react@19.1.10)
       next:
         specifier: 15.5.28
         version: 15.5.28(@playwright/test@1.63.0)(@types/node@22.20.5)(react-dom@19.1.10(react@19.1.10))(react@19.1.10)
@@ -595,6 +598,13 @@ packages:
     resolution: {integrity: sha512-wPWi++K4Bs1VR4XihOhfGi4IGX6Cub7FlerTf8X2v+2BtDHddgSqWCXwGD+h2yAe4/niIhNDwAltioOC+wEogQ==}
     cpu: [x64]
     os: [win32]
+
+  '@sasarjan/web-core@0.1.1':
+    resolution: {integrity: sha512-ngjNn07IR2BH+9hMZI2naFGJSTlKgh8T/4oYZCwv7gM5N+otyRqRzImY5rTpG0AT4juktShKGIFlPaPPLOCe9w==}
+    engines: {node: '>=20.9'}
+    peerDependencies:
+      react: ^18.3.0 || ^19.0.0
+      react-dom: ^18.3.0 || ^19.0.0
 
   '@swc/helpers@0.5.15':
     resolution: {integrity: sha512-JQ5TuMi45Owi4/BIMAJBoSQoOJu12oOk/gADqlcUL9JEdHB8vyjUSsxqeNXnmXHjYKMi2WcYtezGEEhqUI/E2g==}
@@ -1486,6 +1496,12 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.65.0':
     optional: true
+
+  '@sasarjan/web-core@0.1.1(react-dom@19.1.10(react@19.1.10))(react@19.1.10)':
+    dependencies:
+      react: 19.1.10
+      react-dom: 19.1.10(react@19.1.10)
+      zod: 4.1.13
 
   '@swc/helpers@0.5.15':
     dependencies:
