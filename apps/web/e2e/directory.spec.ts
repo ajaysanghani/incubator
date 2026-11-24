@@ -82,3 +82,56 @@ test('security headers are set', async ({ request }) => {
   expect(res.headers()['x-content-type-options']).toBe('nosniff');
   expect(res.headers()['x-powered-by']).toBeUndefined();
 });
+
+const SISTER_HOSTS = [
+  'https://sasarjan.com',
+  'https://talentexcel.com',
+  'https://10xgrowth.com',
+  'https://www.sevapremi.com',
+  'https://itvidya.com',
+  'https://incubator.in',
+  'https://nanhasitara.com',
+];
+
+test('the shared footer keeps the consent statement and marks this site', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('region', { name: 'About this directory' })).toContainText(
+    'published only with the listed organization',
+  );
+  const footer = page.locator('footer.swc-footer');
+  await expect(footer).not.toHaveClass(/swc-footer--condensed/);
+  await expect(footer).toContainText('You are here');
+  for (const host of SISTER_HOSTS) {
+    await expect(footer.locator(`a[href="${host}"]`).first()).toBeAttached();
+  }
+  // No CoCreator destination is configured yet, so the call to action stays hidden.
+  await expect(page.getByRole('link', { name: /Become a CoCreator/i })).toHaveCount(0);
+});
+
+test('/ecosystem renders the eight sections with a condensed footer', async ({ page }) => {
+  await page.goto('/ecosystem');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page).toHaveTitle(/CoCreating the Future, Together · Incubator\.in$/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/ecosystem$/);
+  for (const id of ['vision', 'cocreation', 'initiatives', 'systems', 'participation']) {
+    await expect(page.locator(`#swc-${id}`)).toBeVisible();
+  }
+  await expect(page.locator('#swc-cocreator')).toBeVisible();
+  await expect(page.locator('#swc-closing')).toBeVisible();
+  await expect(page.locator('footer.swc-footer')).toHaveClass(/swc-footer--condensed/);
+  const taglines = await page.evaluate(
+    () => document.body.innerText.split('CoCreating the Future, Together.').length - 1,
+  );
+  expect(taglines).toBeLessThanOrEqual(2);
+  await expect(page.getByRole('link', { name: /Become a CoCreator/i })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Explore the directory' })).toHaveAttribute(
+    'href',
+    '/organizations',
+  );
+});
+
+test('unknown pages still get the site footer', async ({ page }) => {
+  expect((await page.goto('/no-such-page'))?.status()).toBe(404);
+  await expect(page.getByRole('main')).toContainText('Page not found');
+  await expect(page.locator('footer.swc-footer')).toHaveCount(1);
+});

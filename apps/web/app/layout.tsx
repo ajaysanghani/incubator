@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import '@sasarjan/web-core/styles.css';
 import './globals.css';
-import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getRepo } from '@/lib/repo';
 import { siteUrl } from '@/lib/seo';
@@ -26,10 +25,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN">
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <SiteHeader demo={demo} />
-        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-          {children}
-        </main>
-        <SiteFooter />
+        {/* <main> and the footer come from the route layouts: app/(site) and app/ecosystem. */}
+        {children}
       </body>
     </html>
   );

@@ -30,8 +30,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/notion
       '@sasarjan/web-core':
-        specifier: 0.1.1
-        version: 0.1.1(react-dom@19.1.10(react@19.1.10))(react@19.1.10)
+        specifier: 0.2.1
+        version: 0.2.1(react-dom@19.1.10(react@19.1.10))(react@19.1.10)
       next:
         specifier: 15.5.28
         version: 15.5.28(@playwright/test@1.63.0)(@types/node@22.20.5)(react-dom@19.1.10(react@19.1.10))(react@19.1.10)
@@ -599,8 +599,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@sasarjan/web-core@0.1.1':
-    resolution: {integrity: sha512-ngjNn07IR2BH+9hMZI2naFGJSTlKgh8T/4oYZCwv7gM5N+otyRqRzImY5rTpG0AT4juktShKGIFlPaPPLOCe9w==}
+  '@sasarjan/web-core@0.2.1':
+    resolution: {integrity: sha512-srb+J0kDSVWNVES4PK1TriDnmGIx0MMXBZ/KgJ+scY06qkzqQ5sU+O3T954noL/ls4yJvhenK5WEG8D/OrJQgg==}
     engines: {node: '>=20.9'}
     peerDependencies:
       react: ^18.3.0 || ^19.0.0
@@ -1497,7 +1497,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.65.0':
     optional: true
 
-  '@sasarjan/web-core@0.1.1(react-dom@19.1.10(react@19.1.10))(react@19.1.10)':
+  '@sasarjan/web-core@0.2.1(react-dom@19.1.10(react@19.1.10))(react@19.1.10)':
     dependencies:
       react: 19.1.10
       react-dom: 19.1.10(react@19.1.10)
