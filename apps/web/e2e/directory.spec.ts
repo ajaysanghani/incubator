@@ -98,7 +98,8 @@ test('the shared footer keeps the consent statement and marks this site', async 
   await expect(page.getByRole('region', { name: 'About this directory' })).toContainText(
     'published only with the listed organization',
   );
-  const footer = page.locator('footer.swc-footer');
+  const footer = page.locator('footer .swc-footer');
+  await expect(footer).toHaveClass(/swc-footer--band/);
   await expect(footer).not.toHaveClass(/swc-footer--condensed/);
   await expect(footer).toContainText('You are here');
   for (const host of SISTER_HOSTS) {
@@ -118,7 +119,7 @@ test('/ecosystem renders the eight sections with a condensed footer', async ({ p
   }
   await expect(page.locator('#swc-cocreator')).toBeVisible();
   await expect(page.locator('#swc-closing')).toBeVisible();
-  await expect(page.locator('footer.swc-footer')).toHaveClass(/swc-footer--condensed/);
+  await expect(page.locator('footer .swc-footer')).toHaveClass(/swc-footer--condensed/);
   const taglines = await page.evaluate(
     () => document.body.innerText.split('CoCreating the Future, Together.').length - 1,
   );
@@ -133,5 +134,5 @@ test('/ecosystem renders the eight sections with a condensed footer', async ({ p
 test('unknown pages still get the site footer', async ({ page }) => {
   expect((await page.goto('/no-such-page'))?.status()).toBe(404);
   await expect(page.getByRole('main')).toContainText('Page not found');
-  await expect(page.locator('footer.swc-footer')).toHaveCount(1);
+  await expect(page.locator('footer .swc-footer')).toHaveCount(1);
 });
