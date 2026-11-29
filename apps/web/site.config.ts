@@ -1,3 +1,4 @@
+import 'server-only';
 import { defineSiteConfig } from '@sasarjan/web-core/config';
 
 export const site = defineSiteConfig({

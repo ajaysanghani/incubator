@@ -1,0 +1,21 @@
+# Upgrade PRs for the shared SaSarjan footer and /ecosystem page.
+# See SaSarjan-Common-Core-Content docs/VERCEL-INTEGRATION.md and docs/RELEASE.md ("Upgrading a site").
+version: 2
+updates:
+  - package-ecosystem: npm
+    # pnpm workspace: Dependabot reads pnpm-lock.yaml at the root and updates apps/web/package.json.
+    directory: '/'
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: '@sasarjan/web-core'
+    # The pin is exact (pnpm add -E); "increase" keeps it exact.
+    versioning-strategy: increase
+    groups:
+      sasarjan-web-core:
+        patterns:
+          - '@sasarjan/web-core'
+    labels:
+      - sasarjan-web-core
+    commit-message:
+      prefix: deps
