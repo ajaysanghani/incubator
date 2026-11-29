@@ -113,7 +113,7 @@ test('/ecosystem renders the eight sections with a condensed footer', async ({ p
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page).toHaveTitle(/CoCreating the Future, Together · Incubator\.in$/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/ecosystem$/);
-  for (const id of ['vision', 'cocreation', 'initiatives', 'systems', 'participation']) {
+  for (const id of ['vision', 'cocreation', 'initiatives', 'systems', 'journey']) {
     await expect(page.locator(`#swc-${id}`)).toBeVisible();
   }
   await expect(page.locator('#swc-cocreator')).toBeVisible();
