@@ -33,3 +33,41 @@
   --swc-surface: var(--color-canvas);
   --swc-footer-bg: #fff;
 }
+
+/* I2II pages (/i2ii) */
+@theme {
+  --color-night: #0a2a4a;
+  --color-mist: #e8f1fa;
+  --color-marigold: #f4b740;
+}
+/* inline: --font-anek is set on the I2II layout, not on :root */
+@theme inline {
+  --font-i2ii: var(--font-anek), var(--font-sans);
+}
+
+@utility font-wide {
+  font-variation-settings: 'wdth' 118;
+}
+
+@keyframes i2ii-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.i2ii-draw {
+  stroke-dasharray: 1;
+  animation: i2ii-draw 2.2s ease-in-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .i2ii-draw {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.i2ii) {
+    scroll-behavior: smooth;
+  }
+}

@@ -11,10 +11,17 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: {
-    command: `pnpm start --port ${PORT}`,
-    port: PORT,
-    reuseExistingServer: !process.env.CI,
-    env: { DEMO_DATA: '1' },
-  },
+  webServer: [
+    {
+      command: 'node e2e/mock-services.mjs',
+      port: 3101,
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: `pnpm start --port ${PORT}`,
+      port: PORT,
+      reuseExistingServer: !process.env.CI,
+      env: { DEMO_DATA: '1', NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}` },
+    },
+  ],
 });

@@ -12,6 +12,9 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ['@incubator/core', '@incubator/notion'],
+  // Demo mode and tests only; see lib/i2ii/demo-db.ts.
+  serverExternalPackages: ['@electric-sql/pglite'],
+  outputFileTracingExcludes: { '*': ['**/@electric-sql/**', '../../supabase/**'] },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

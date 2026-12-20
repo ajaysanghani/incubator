@@ -8,7 +8,8 @@ Notion (Incubator teamspace, closed)
   People, Prospects, Interactions (never read by the site)            cached snapshot (5 min)
 ```
 
-There is no database. On a cache miss the server reads Notion (published + consented
+The directory has no database (I2II at `/i2ii` uses Supabase; see [i2ii.md](i2ii.md)). On a cache
+miss the server reads Notion (published + consented
 Organizations, active taxonomy), checks every row against `isPubliclyListable()`, keeps only the
 allowlisted public fields, and caches the result in Next.js's data cache for 5 minutes (tag
 `directory`). Visitors are always served from the cache, so Notion's rate limit (~3 req/s) is
