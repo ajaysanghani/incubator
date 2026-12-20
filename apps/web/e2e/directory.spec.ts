@@ -140,7 +140,10 @@ test('unknown pages still get the site footer', async ({ page }) => {
 test('the home page pitches the virtual incubator and leads to I2II', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/virtual incubator/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /:3100\/?$/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /^https?:\/\/[^/]+\/?$/,
+  );
   await expect(page.getByRole('link', { name: 'Share your idea' }).first()).toHaveAttribute(
     'href',
     '/i2ii#share',
