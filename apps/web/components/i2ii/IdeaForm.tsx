@@ -108,6 +108,13 @@ export function IdeaForm() {
     }));
   }, []);
 
+  // Move focus to the new heading once React has rendered it, so screen readers follow along.
+  const moved = useRef(false);
+  useEffect(() => {
+    if (moved.current) heading.current?.focus();
+    moved.current = true;
+  }, [step, done]);
+
   function set<K extends keyof Values>(key: K, value: Values[K]) {
     if (!started.current) {
       started.current = true;
@@ -123,7 +130,6 @@ export function IdeaForm() {
   function goTo(next: number) {
     setStep(next);
     setProblem('');
-    requestAnimationFrame(() => heading.current?.focus());
   }
 
   function showErrors(found: Record<string, string>) {
@@ -162,7 +168,6 @@ export function IdeaForm() {
         writeIdeaDraft(null);
         window.dispatchEvent(new Event(CONTACT_EVENT));
         setDone(result);
-        requestAnimationFrame(() => heading.current?.focus());
         return;
       }
       setProblem(result.error);

@@ -8,11 +8,11 @@ import { siteUrl } from '@/lib/seo';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: 'Incubator.in — India’s startup ecosystem directory',
+    default: 'Incubator.in — India’s virtual incubator',
     template: '%s · Incubator.in',
   },
   description:
-    'Discover incubators, accelerators, investors, institutions and ecosystem partners across India. Community-maintained and consent-based.',
+    'A virtual incubator for early-stage founders across India. Share your idea, prepare with practical guidance, and build a venture that creates income and impact.',
   alternates: { canonical: '/', languages: { 'en-IN': '/' } },
   openGraph: { type: 'website', siteName: 'Incubator.in', locale: 'en_IN' },
 };

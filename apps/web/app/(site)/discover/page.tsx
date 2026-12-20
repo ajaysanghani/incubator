@@ -1,9 +1,17 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getRepo } from '@/lib/repo';
 
 export const revalidate = 300;
 
-export default async function HomePage() {
+// The directory launches later: reachable, but not linked or indexed yet.
+export const metadata: Metadata = {
+  title: 'Discover India’s startup ecosystem',
+  alternates: { canonical: '/discover' },
+  robots: { index: false, follow: true },
+};
+
+export default async function DiscoverPage() {
   const repo = getRepo();
   const [sectors, { total }] = await Promise.all([
     repo.listSectors(),

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/organizations', '/organizations/deccan-seedworks', '/ecosystem'];
+const PAGES = ['/', '/discover', '/organizations', '/organizations/deccan-seedworks', '/ecosystem'];
 
 for (const path of PAGES) {
   test(`${path} has no WCAG 2.1 AA violations`, async ({ page }) => {
@@ -21,8 +21,8 @@ for (const path of PAGES) {
   });
 }
 
-test('search from the home page lands on filtered results', async ({ page }) => {
-  await page.goto('/');
+test('search from /discover lands on filtered results', async ({ page }) => {
+  await page.goto('/discover');
   await page.getByLabel('Search organizations').fill('climate');
   await page.getByRole('button', { name: 'Search' }).click();
   await expect(page).toHaveURL(/\/organizations\?q=climate/);
@@ -95,7 +95,7 @@ const SISTER_HOSTS = [
 
 test('the shared footer keeps the consent statement and marks this site', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('region', { name: 'About this directory' })).toContainText(
+  await expect(page.getByRole('region', { name: 'About Incubator.in' })).toContainText(
     'published only with the listed organization',
   );
   const footer = page.locator('footer .swc-footer');
@@ -125,9 +125,9 @@ test('/ecosystem renders the eight sections with a condensed footer', async ({ p
   );
   expect(taglines).toBeLessThanOrEqual(2);
   await expect(page.getByRole('link', { name: /Become a CoCreator/i })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Explore the directory' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Start with I2II' })).toHaveAttribute(
     'href',
-    '/organizations',
+    '/i2ii',
   );
 });
 
@@ -135,4 +135,28 @@ test('unknown pages still get the site footer', async ({ page }) => {
   expect((await page.goto('/no-such-page'))?.status()).toBe(404);
   await expect(page.getByRole('main')).toContainText('Page not found');
   await expect(page.locator('footer .swc-footer')).toHaveCount(1);
+});
+
+test('the home page pitches the virtual incubator and leads to I2II', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(/virtual incubator/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /:3100\/?$/);
+  await expect(page.getByRole('link', { name: 'Share your idea' }).first()).toHaveAttribute(
+    'href',
+    '/i2ii#share',
+  );
+  await page.getByRole('link', { name: 'See how it works' }).click();
+  await expect(page).toHaveURL(/\/i2ii$/);
+});
+
+test('the directory is kept out of navigation, search and the sitemap until launch', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('header').getByRole('link', { name: /organizations/i })).toHaveCount(0);
+  await expect(page.locator('footer a[href="/organizations"]')).toHaveCount(0);
+  await page.goto('/discover');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/organizations');
 });

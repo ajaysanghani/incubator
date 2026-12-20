@@ -13,10 +13,10 @@ export function SiteFooter({ condensed = false }: { condensed?: boolean }) {
   return (
     <footer className="mt-16 border-t border-line bg-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-start sm:justify-between">
-        <section aria-label="About this directory" className="max-w-2xl">
+        <section aria-label="About Incubator.in" className="max-w-2xl">
           <p className="text-sm text-muted">
-            Incubator.in is a community-maintained directory of India&apos;s startup ecosystem.
-            Listings are reviewed and published only with the listed organization&apos;s consent.
+            Incubator.in is a virtual incubator for early-stage founders across India. Its ecosystem
+            listings are reviewed and published only with the listed organization&apos;s consent.
           </p>
           <p className="mt-2 text-sm text-muted">© {year} Incubator.in</p>
         </section>

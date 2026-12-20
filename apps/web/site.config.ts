@@ -9,13 +9,12 @@ export const site = defineSiteConfig({
         heading: 'Incubator.in',
         links: [
           { label: 'Home', href: '/' },
-          { label: 'Directory', href: '/organizations' },
           { label: 'I2II: Idea to Income & Impact', href: '/i2ii' },
         ],
       },
     ],
   },
   introduction: {
-    ctas: [{ label: 'Explore the directory', href: '/organizations', variant: 'primary' }],
+    ctas: [{ label: 'Start with I2II', href: '/i2ii', variant: 'primary' }],
   },
 });

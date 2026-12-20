@@ -22,18 +22,10 @@ export function SiteHeader({ demo }: { demo: boolean }) {
           <ul className="flex items-center gap-1 text-sm font-medium">
             <li>
               <Link
-                href="/organizations"
-                className="rounded-md px-3 py-2 text-muted hover:bg-canvas hover:text-ink"
-              >
-                Organizations
-              </Link>
-            </li>
-            <li>
-              <Link
                 href="/i2ii"
                 className="rounded-md px-3 py-2 text-muted hover:bg-canvas hover:text-ink"
               >
-                Idea to Income
+                I2II: Idea to Income &amp; Impact
               </Link>
             </li>
           </ul>
