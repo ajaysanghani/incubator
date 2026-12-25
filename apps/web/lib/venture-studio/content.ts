@@ -4,7 +4,19 @@ import { z } from 'zod';
 
 export const STUDIO_PATH = '/venture-sasarjan-studio';
 
-export const COHORT_SLUGS = ['logistics', 'health', 'education'] as const;
+/** Cohort page paths: the vertical, then the lead expert's name. */
+export const COHORT_SLUGS = [
+  'logistics-tamil-rajan',
+  'health-shivam-singla',
+  'education-david-wittenberg',
+] as const;
+
+/** Earlier cohort paths, redirected permanently to the current ones (see next.config.ts). */
+export const OLD_COHORT_PATHS = {
+  logistics: 'logistics-tamil-rajan',
+  health: 'health-shivam-singla',
+  education: 'education-david-wittenberg',
+} as const satisfies Record<string, (typeof COHORT_SLUGS)[number]>;
 export const cohortSlug = z.enum(COHORT_SLUGS);
 export type CohortSlug = z.infer<typeof cohortSlug>;
 
@@ -29,7 +41,8 @@ export interface Cohort {
   bio: string;
   intro: string;
   why: WhyFact[];
-  problems: string[];
+  /** Outcome challenges: the result we want, never the solution. */
+  challenges: string[];
   incubationExample: string;
   accelerationExample: string;
 }
@@ -37,8 +50,8 @@ export interface Cohort {
 export const STUDIO_COLOR = '#b5400c';
 
 export const COHORTS: Record<CohortSlug, Cohort> = {
-  logistics: {
-    slug: 'logistics',
+  'logistics-tamil-rajan': {
+    slug: 'logistics-tamil-rajan',
     name: 'Logistics',
     color: '#0e7c86',
     lead: 'Tamil Rajan',
@@ -48,7 +61,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     line: '35+ years in express logistics, e-commerce supply chain and aviation.',
     bio: 'Mumbai-based logistics and supply chain veteran with 35+ years in express logistics, e-commerce supply chain and aviation. Co-founder of Cloudhandz, earlier co-founded LexCare Global. ISO-certified auditor, IATA Dangerous Goods practitioner, trained in Six Sigma, Kaizen and 5S. Has mentored 20+ startups, one a unicorn, and advises CEOs and leadership teams.',
     intro:
-      'Goods move from farms, factories and warehouses to every home and shop in India. Help us make that journey cheaper, faster and cleaner.',
+      'Goods move from farms, factories and warehouses to every home and shop in India. Help us get them there cheaper, faster and cleaner.',
     why: [
       {
         stat: '7.97%',
@@ -69,33 +82,31 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2168995',
       },
     ],
-    problems: [
-      'Last-mile delivery in smaller towns and villages',
-      'Cold chain for fruit, vegetables, dairy and medicines',
-      'Freight matching for small truck owners and fleets',
-      'Warehousing that small manufacturers and shops can afford',
-      'Returns and reverse logistics for online sellers',
-      'Safe handling and paperwork for dangerous goods',
-      'Electric and cleaner freight for city deliveries',
-      'Shipment tracking for small exporters and traders',
+    challenges: [
+      'What can we design that brings India’s logistics cost, 7.97% of GDP today, down further?',
+      'What can we build so a shop in a small town gets its stock as fast and as cheaply as a big-city store?',
+      'What can we design so far less fruit, vegetables, milk and medicine spoils on its way to the buyer?',
+      'What can we create so small truck owners drive fewer empty kilometres and earn more from every trip?',
+      'What can we design so a small manufacturer or exporter always knows where its goods are and when they will arrive?',
+      'What can we build so goods, including dangerous goods, reach people with zero accidents and less pollution?',
     ],
     incubationExample:
-      'A student team testing shared cold boxes for vegetable vendors in one Mumbai ward.',
+      'A student team aiming to halve the fruit and vegetables that vendors in one Mumbai ward throw away each day.',
     accelerationExample:
-      'A delivery startup already serving neighbourhood stores in one city, ready to open a second.',
+      'A delivery startup that already restocks neighbourhood stores in one city by the next morning, and wants to do the same in a second city.',
   },
-  health: {
-    slug: 'health',
+  'health-shivam-singla': {
+    slug: 'health-shivam-singla',
     name: 'Health',
     color: '#c4344c',
     lead: 'Dr. Shivam Singla',
-    role: 'Medical oncologist, Mumbai',
+    role: 'Consultant Medical Oncologist, S.L. Raheja Hospital',
     photo: '/venture-studio/shivam-singla.jpg',
     initials: 'SS',
-    line: 'Medical oncologist who has treated 20,000+ cancer patients.',
+    line: 'Medical oncologist in Mumbai who has treated 20,000+ cancer patients.',
     bio: 'Consultant in Medical Oncology, Hematology and Transplant at S.L. Raheja Hospital (a Fortis associate), Mumbai. MD, DNB Medical Oncology, MRCP (SCE) UK. Has treated 20,000+ cancer patients.',
     intro:
-      'Care in India often depends on where a family lives and whom they know. Help us bring good care closer to every family, from first screening to recovery.',
+      'Good care in India still depends on where a family lives and whom they know. Help us bring that care to every family, from first screening to recovery.',
     why: [
       {
         stat: '14.6 lakh',
@@ -103,34 +114,44 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         source: 'PIB, 28 Jul 2023',
         url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1943656',
       },
+      {
+        stat: '39.4%',
+        text: 'of India’s total health spending in 2021-22 was paid by families out of their own pockets, down from 62.6% in 2014-15.',
+        source: 'PIB, 25 Sep 2024 (National Health Accounts)',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2058791',
+      },
+      {
+        stat: '1:811',
+        text: 'is India’s estimated doctor-to-population ratio, counting allopathic and AYUSH practitioners and assuming 80% of them are available.',
+        source: 'PIB, 27 Mar 2026',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2245966',
+      },
     ],
-    problems: [
-      'Early screening and detection that reaches small towns',
-      'Guiding patients and families through treatment, visits and costs',
-      'Care at home, including palliative and recovery support',
-      'Getting the right medicines on time, and taking them correctly',
-      'Diagnostic tests and sample collection closer to home',
-      'Simple health records that families can carry and share',
-      'Support for caregivers, who carry much of the load',
-      'Health information in Indian languages that people trust',
+    challenges: [
+      'What can we design so far more of India’s estimated 14.6 lakh new cancer cases a year are found at an early stage?',
+      'What can we build so a family in a small town gets the same quality of care as a family in a big city?',
+      'What can we design so no family falls into debt because someone in it needs treatment?',
+      'What can we create so patients complete the treatment they start?',
+      'What can we design so recovery and end-of-life care at home are as good as care in hospital?',
+      'What can we build so caregivers can look after a loved one without losing their own health or income?',
     ],
     incubationExample:
-      'A team building a WhatsApp guide that helps families plan cancer treatment visits.',
+      'A team aiming to cut the days a cancer patient’s family spends travelling and waiting between diagnosis and first treatment.',
     accelerationExample:
-      'A home sample-collection service with paying customers, growing into nearby towns.',
+      'A service with paying customers that already gets test results to families in one district within a day, and wants to reach nearby districts.',
   },
-  education: {
-    slug: 'education',
+  'education-david-wittenberg': {
+    slug: 'education-david-wittenberg',
     name: 'Education',
     color: '#2f55d4',
     lead: 'Prof. David Wittenberg',
     role: 'Chief Innovation Officer, 10xGrowth',
     photo: '/venture-studio/david-wittenberg.jpg',
     initials: 'DW',
-    line: '50+ years across industry and academia in the US and India.',
+    line: '50+ years in innovation across industry and academia, in the US and India.',
     bio: 'Chief Innovation Officer at 10xGrowth. 50+ years across industry and academia in the US and India; former Professor of Entrepreneurial Innovation in Mumbai; founder of University 4.0 for professors and administrators. Has advised Reliance, Tata Sons, Accenture, Nestlé and SAP on strategy, innovation and Design Thinking.',
     intro:
-      'Millions of young Indians are in college, and many more want to be. Help us make learning lead to real skills, real work and real confidence.',
+      'Millions of young Indians are in college, and many more want to be. Help us make sure learning leads to real skills, real work and real confidence.',
     why: [
       {
         stat: '4.33 crore',
@@ -151,20 +172,18 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         url: 'https://pib.gov.in/FactsheetDetails.aspx?Id=150983',
       },
     ],
-    problems: [
-      'Skills that make college students ready for work',
-      'Training and support for teachers and professors',
-      'Learning in Indian languages',
-      'Career guidance for first-generation students',
-      'Good, low-cost learning in smaller towns',
-      'Tools that help colleges run better',
-      'Project-based and design-thinking learning',
-      'Fair, useful ways to assess what students can do',
+    challenges: [
+      'What can we design that will raise India’s higher education participation rate from 28.4 to 50% by 2035?',
+      'What can we create so every graduate leaves college ready to work or to start a venture?',
+      'What can we design so a student’s language or hometown no longer limits what they can learn?',
+      'What can we build so first-generation students finish college as often as anyone else?',
+      'What can we design so teachers and professors keep growing as fast as their students need them to?',
+      'What can we create so we measure what students can actually do, not only what they can recall?',
     ],
     incubationExample:
-      'Students prototyping a career-guidance kit in Marathi for first-generation college students.',
+      'Students aiming to double how many first-generation students from their district apply to college.',
     accelerationExample:
-      'A teacher-training platform with paying colleges, ready to expand to more states.',
+      'A venture with paying colleges whose students already find work faster, ready to reach colleges in more states.',
   },
 };
 

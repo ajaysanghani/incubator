@@ -1,6 +1,7 @@
 # Venture SaSarjan Studio (/venture-sasarjan-studio)
 
-Pages: the Studio page, one page per cohort (`/logistics`, `/health`, `/education`) and three
+Pages: the Studio page, one page per cohort (`/logistics-tamil-rajan`, `/health-shivam-singla`,
+`/education-david-wittenberg`; the old `/logistics`, `/health` and `/education` redirect there) and three
 forms (`/apply`, `/webinar`, `/join`). Copy and data live in `apps/web/lib/venture-studio/content.ts`;
 form rules live in `packages/core/src/venture-studio.ts`.
 
@@ -38,3 +39,9 @@ rate limit yet, because these forms do not use the I2II database.
 
 - Taking the ₹499 application fee online. Applicants are told the team will email them about it.
 - Emails to applicants; the team follows up from Notion.
+
+## Writing challenges
+
+Each cohort lists outcome challenges, not solutions: the result we want, phrased as "What can we
+design so …?". Naming a solution ("learning in Indian languages") turns innovation into engineering.
+Use a number only when it has a source on the page.

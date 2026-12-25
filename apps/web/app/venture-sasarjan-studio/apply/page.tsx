@@ -49,7 +49,7 @@ export default async function ApplyPage({ searchParams }: Props) {
           <h2 className="mt-2 text-xl font-bold">Application fee</h2>
           <p className="mt-1 mb-4 text-muted">Every applicant receives all three:</p>
           <div className="rounded-xl bg-canvas p-2">
-            <ApplicantGets />
+            <ApplicantGets stacked />
           </div>
         </>
       }

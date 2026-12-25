@@ -4,9 +4,9 @@ import { expect, test } from '@playwright/test';
 const BASE = '/venture-sasarjan-studio';
 const PAGES = [
   BASE,
-  `${BASE}/logistics`,
-  `${BASE}/health`,
-  `${BASE}/education`,
+  `${BASE}/logistics-tamil-rajan`,
+  `${BASE}/health-shivam-singla`,
+  `${BASE}/education-david-wittenberg`,
   `${BASE}/apply`,
   `${BASE}/webinar`,
   `${BASE}/join`,
@@ -33,10 +33,16 @@ for (const path of PAGES) {
 test('studio page links to each cohort page', async ({ page }) => {
   await page.goto(BASE);
   await page.getByRole('link', { name: 'See the Logistics cohort' }).click();
-  await expect(page).toHaveURL(`${BASE}/logistics`);
+  await expect(page).toHaveURL(`${BASE}/logistics-tamil-rajan`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Logistics cohort, led by Tamil Rajan',
   );
+});
+
+test('old cohort paths redirect permanently to the new ones', async ({ request }) => {
+  const res = await request.get(`${BASE}/education`, { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers().location).toBe(`${BASE}/education-david-wittenberg`);
 });
 
 test('an unknown cohort is a 404', async ({ page }) => {
@@ -47,7 +53,7 @@ test('an unknown cohort is a 404', async ({ page }) => {
 test('an application with missing answers shows errors and focuses the first one', async ({
   page,
 }) => {
-  await page.goto(`${BASE}/apply?track=incubation&cohort=health`);
+  await page.goto(`${BASE}/apply?track=incubation&cohort=health-shivam-singla`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Apply to the Health cohort');
   await expect(page.getByLabel('Track')).toHaveValue('Incubation');
   await expect(page.getByLabel('Cohort')).toHaveValue('Health');

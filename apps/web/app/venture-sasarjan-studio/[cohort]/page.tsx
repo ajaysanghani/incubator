@@ -119,16 +119,17 @@ export default async function CohortPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="problems">
+      <section aria-labelledby="challenges">
         <div className={`${wrap} py-14 sm:py-20`}>
-          <h2 id="problems" className={h2}>
-            Problems we welcome
+          <h2 id="challenges" className={h2}>
+            Challenges we welcome
           </h2>
-          <p className="mt-3 text-muted">
-            Bring one of these, or a {lower} problem you know first-hand.
+          <p className="mt-3 max-w-2xl text-muted">
+            Each challenge names the result we want, not the solution. How you get there is yours to
+            invent. Bring one of these, or another {lower} outcome you care about.
           </p>
           <ul className="mt-6 grid gap-x-8 md:grid-cols-2">
-            {c.problems.map((p) => (
+            {c.challenges.map((p) => (
               <li key={p} className="flex gap-3 border-t border-line py-3.5">
                 <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 rounded-full bg-(--c)" />
                 {p}

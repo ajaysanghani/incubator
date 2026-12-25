@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { COHORTS, COHORT_SLUGS, PANEL_SIZE, TIMELINE, VENTURE_LEVELS, cohortSlug } from './content';
+import { VENTURE_TYPES } from '@incubator/core';
+import {
+  COHORTS,
+  COHORT_SLUGS,
+  OLD_COHORT_PATHS,
+  PANEL_SIZE,
+  TIMELINE,
+  VENTURE_LEVELS,
+  cohortSlug,
+} from './content';
 
 describe('Venture SaSarjan Studio content', () => {
   it('lists 20 distinct venture types in 4 levels of 5', () => {
@@ -20,8 +29,30 @@ describe('Venture SaSarjan Studio content', () => {
   });
 
   it('accepts only known cohort slugs', () => {
-    expect(cohortSlug.safeParse('logistics').success).toBe(true);
+    expect(cohortSlug.safeParse('logistics-tamil-rajan').success).toBe(true);
+    expect(cohortSlug.safeParse('logistics').success).toBe(false);
     expect(cohortSlug.safeParse('../admin').success).toBe(false);
+  });
+
+  it('names each cohort path after its vertical and lead expert, and redirects the old path', () => {
+    for (const [old, slug] of Object.entries(OLD_COHORT_PATHS)) {
+      const c = COHORTS[slug];
+      expect(slug.startsWith(`${old}-`)).toBe(true);
+      expect(c.name.toLowerCase()).toBe(old);
+    }
+  });
+
+  it('gives every cohort page the same number of facts and challenges, phrased as outcomes', () => {
+    for (const slug of COHORT_SLUGS) {
+      const c = COHORTS[slug];
+      expect(c.why).toHaveLength(3);
+      expect(c.challenges).toHaveLength(6);
+      for (const q of c.challenges) expect(q).toMatch(/^What can we .+\?$/);
+    }
+  });
+
+  it('matches the venture types the forms accept', () => {
+    expect(VENTURE_LEVELS.flatMap((l) => [...l.types])).toEqual([...VENTURE_TYPES]);
   });
 
   it('keeps the timeline inside January to June', () => {

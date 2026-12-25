@@ -278,9 +278,10 @@ export function Tracks({ cohort }: { cohort?: Cohort }) {
   );
 }
 
-export function ApplicantGets() {
+/** `stacked` keeps the three items in one column, for a narrow side panel. */
+export function ApplicantGets({ stacked = false }: { stacked?: boolean }) {
   return (
-    <ul className="grid gap-3.5 md:grid-cols-3">
+    <ul className={stacked ? 'grid gap-2' : 'grid gap-3.5 md:grid-cols-3'}>
       {APPLICANT_GETS.map(([title, text]) => (
         <li key={title} className="rounded-xl bg-white p-4">
           <b className="font-wide block text-lg">{title}</b>
