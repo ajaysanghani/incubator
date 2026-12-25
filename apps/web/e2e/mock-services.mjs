@@ -1,4 +1,4 @@
-// Stand-ins for Razorpay and Resend, so the whole purchase can be tested without accounts.
+// Stand-ins for Razorpay, Resend and Notion, so purchases and forms can be tested without accounts.
 // Started by playwright.config.ts. Keys match the demo configuration in lib/i2ii/config.ts.
 import { createHmac } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 const orders = new Map();
 const payments = new Map();
 const emails = [];
+const notionPages = [];
 let counter = 0;
 const id = (prefix) => `${prefix}_E2E${Date.now().toString(36)}${++counter}`;
 
@@ -33,6 +34,13 @@ createServer(async (req, res) => {
   }
   if (service === 'razorpay' && kind === 'payments' && payments.has(key)) {
     return reply(payments.get(key));
+  }
+  if (service === 'notion' && kind === 'pages' && req.method === 'POST') {
+    notionPages.push(body);
+    return reply({ object: 'page', id: id('page') });
+  }
+  if (service === 'test' && kind === 'notion') {
+    return reply(notionPages);
   }
   if (service === 'resend') {
     emails.push({ to: body.to[0], subject: body.subject, text: body.text });

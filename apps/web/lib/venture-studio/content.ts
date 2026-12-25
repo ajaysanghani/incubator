@@ -90,7 +90,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     color: '#c4344c',
     lead: 'Dr. Shivam Singla',
     role: 'Medical oncologist, Mumbai',
-    photo: null,
+    photo: '/venture-studio/shivam-singla.jpg',
     initials: 'SS',
     line: 'Medical oncologist who has treated 20,000+ cancer patients.',
     bio: 'Consultant in Medical Oncology, Hematology and Transplant at S.L. Raheja Hospital (a Fortis associate), Mumbai. MD, DNB Medical Oncology, MRCP (SCE) UK. Has treated 20,000+ cancer patients.',
@@ -125,7 +125,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     color: '#2f55d4',
     lead: 'Prof. David Wittenberg',
     role: 'Chief Innovation Officer, 10xGrowth',
-    photo: null,
+    photo: '/venture-studio/david-wittenberg.jpg',
     initials: 'DW',
     line: '50+ years across industry and academia in the US and India.',
     bio: 'Chief Innovation Officer at 10xGrowth. 50+ years across industry and academia in the US and India; former Professor of Entrepreneurial Innovation in Mumbai; founder of University 4.0 for professors and administrators. Has advised Reliance, Tata Sons, Accenture, Nestlé and SAP on strategy, innovation and Design Thinking.',
@@ -229,16 +229,16 @@ export const APPLICANT_GETS = [
   ['Webinar recording', 'The full 20 January launch session, to watch again.'],
 ] as const;
 
-/**
- * Calls to action. Forms are not built yet: a CTA with `href: null` renders as
- * "opening soon" instead of a dead link. Add the form URLs here when they exist.
- */
+/** Calls to action. A CTA with `href: null` renders as "opening soon" instead of a link. */
 export const CTAS = {
-  webinar: { label: 'Register for the 20 Jan webinar', href: null as string | null },
-  incubation: { label: 'Apply for Incubation', href: null as string | null },
-  acceleration: { label: 'Apply for Acceleration', href: null as string | null },
-  panelist: { label: 'Join as a panelist or CoCreator', href: null as string | null },
-};
+  webinar: { label: 'Register for the 20 Jan webinar', href: `${STUDIO_PATH}/webinar` },
+  incubation: { label: 'Apply for Incubation', href: `${STUDIO_PATH}/apply?track=incubation` },
+  acceleration: {
+    label: 'Apply for Acceleration',
+    href: `${STUDIO_PATH}/apply?track=acceleration`,
+  },
+  panelist: { label: 'Join as a panelist or CoCreator', href: `${STUDIO_PATH}/join` },
+} satisfies Record<string, { label: string; href: string | null }>;
 
 export const FAQ = [
   [
@@ -271,6 +271,6 @@ export const FAQ = [
   ],
   [
     'How can I join as a panelist or CoCreator?',
-    'Each cohort grows to a panel of 5 experts, and we welcome funders, partners and mentors too. Use the “Join as a panelist or CoCreator” link on this page.',
+    'Each cohort grows to a panel of 5 experts, and we welcome funders, partners and mentors too. Use the “Join as a panelist or CoCreator” form.',
   ],
 ] as const;

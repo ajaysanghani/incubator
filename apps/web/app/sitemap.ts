@@ -18,5 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
+    ...['apply', 'webinar', 'join'].map((form) => ({
+      url: `${base}${STUDIO_PATH}/${form}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
   ];
 }

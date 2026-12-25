@@ -2,7 +2,15 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const BASE = '/venture-sasarjan-studio';
-const PAGES = [BASE, `${BASE}/logistics`, `${BASE}/health`, `${BASE}/education`];
+const PAGES = [
+  BASE,
+  `${BASE}/logistics`,
+  `${BASE}/health`,
+  `${BASE}/education`,
+  `${BASE}/apply`,
+  `${BASE}/webinar`,
+  `${BASE}/join`,
+];
 
 for (const path of PAGES) {
   test(`${path} has no WCAG 2.1 AA violations`, async ({ page }) => {
@@ -34,4 +42,46 @@ test('studio page links to each cohort page', async ({ page }) => {
 test('an unknown cohort is a 404', async ({ page }) => {
   const res = await page.goto(`${BASE}/not-a-cohort`);
   expect(res?.status()).toBe(404);
+});
+
+test('an application with missing answers shows errors and focuses the first one', async ({
+  page,
+}) => {
+  await page.goto(`${BASE}/apply?track=incubation&cohort=health`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Apply to the Health cohort');
+  await expect(page.getByLabel('Track')).toHaveValue('Incubation');
+  await expect(page.getByLabel('Cohort')).toHaveValue('Health');
+  await page.getByRole('button', { name: 'Send my application' }).click();
+  await expect(page.getByLabel('Venture type')).toBeFocused();
+  await expect(page.getByText('Please choose a venture type.')).toBeVisible();
+});
+
+test('a webinar registration is saved to Notion as an incubator.in lead', async ({
+  page,
+  request,
+}) => {
+  const email = `webinar-${Date.now()}@example.com`;
+  await page.goto(`${BASE}/webinar`);
+  await page.getByLabel('Full name').fill('Asha Rao');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('What describes you best?').selectOption('Student');
+  // The form ignores anything sent within three seconds of loading, as spam protection.
+  await page.waitForTimeout(3200);
+  await page.getByRole('button', { name: 'Register for the webinar' }).click();
+  await expect(page.getByRole('heading', { name: /You are registered/ })).toBeFocused();
+
+  const pages = await (await request.get('http://127.0.0.1:3101/test/notion')).json();
+  const saved = pages.find(
+    (p: { properties: { Email: { email: string } } }) => p.properties.Email.email === email,
+  );
+  expect(saved.properties.Type.select.name).toBe('Webinar Registration');
+  expect(saved.properties.Website.select.name).toBe('incubator.in');
+});
+
+test('the lead form API refuses requests from other sites', async ({ request }) => {
+  const res = await request.post('/api/venture-studio', {
+    headers: { origin: 'https://example.com' },
+    data: { kind: 'webinar', elapsed: 5000 },
+  });
+  expect(res.status()).toBe(403);
 });
