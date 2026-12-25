@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import {
   APPLICANT_GETS,
-  CTAS,
   FAQ,
   PANEL_SIZE,
   TIMELINE,
@@ -14,7 +13,7 @@ export const h2 = 'font-wide text-3xl leading-tight font-bold text-balance sm:te
 const btn =
   'inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 text-[1.05rem] font-semibold';
 
-type Cta = (typeof CTAS)[keyof typeof CTAS];
+type Cta = { label: string; href: string | null };
 
 /** A call to action. Until its form exists (href null) it shows as a quiet "opening soon" label. */
 export function CtaButton({ cta, primary = false }: { cta: Cta; primary?: boolean }) {

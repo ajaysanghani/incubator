@@ -59,6 +59,12 @@ export default async function CohortPage({ params }: Props) {
   const c = await load(params);
   if (!c) notFound();
   const lower = c.name.toLowerCase();
+  const forCohort = (cta: (typeof CTAS)['incubation']) => ({
+    ...cta,
+    href: `${cta.href}&cohort=${c.slug}`,
+  });
+  const incubation = forCohort(CTAS.incubation);
+  const acceleration = forCohort(CTAS.acceleration);
   return (
     <div style={{ '--c': c.color } as React.CSSProperties}>
       <section>
@@ -74,7 +80,7 @@ export default async function CohortPage({ params }: Props) {
               {c.name} cohort, led by {c.lead}
             </h1>
             <p className="mt-5 max-w-xl text-xl text-muted">{c.intro}</p>
-            <CtaRow ctas={[CTAS.incubation, CTAS.acceleration, CTAS.webinar]} />
+            <CtaRow ctas={[incubation, acceleration, CTAS.webinar]} />
             <dl className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
               {[
                 ['20 Jan 2027', 'Launch webinar'],
@@ -211,7 +217,7 @@ export default async function CohortPage({ params }: Props) {
           <h2 id="apply" className={h2}>
             Build the future of {lower} with {c.lead}
           </h2>
-          <CtaRow ctas={[CTAS.incubation, CTAS.acceleration, CTAS.webinar, CTAS.panelist]} />
+          <CtaRow ctas={[incubation, acceleration, CTAS.webinar, CTAS.panelist]} />
         </div>
       </section>
     </div>

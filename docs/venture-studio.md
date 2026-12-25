@@ -1,0 +1,40 @@
+# Venture SaSarjan Studio (/venture-sasarjan-studio)
+
+Pages: the Studio page, one page per cohort (`/logistics`, `/health`, `/education`) and three
+forms (`/apply`, `/webinar`, `/join`). Copy and data live in `apps/web/lib/venture-studio/content.ts`;
+form rules live in `packages/core/src/venture-studio.ts`.
+
+## Forms → Notion
+
+Every form posts to `/api/venture-studio`, which adds a row to the shared Notion database
+**10xGrowth Website Submissions** (the same one itvidya.com and 10xgrowth.com use), with
+`Website = incubator.in`.
+
+| Column  | Value                                                                                           |
+| ------- | ----------------------------------------------------------------------------------------------- |
+| Name    | Applicant's name                                                                                |
+| Email   | Applicant's email                                                                               |
+| Phone   | If given (required on applications)                                                             |
+| Type    | Incubation Application, Acceleration Application, Webinar Registration or Panelist or CoCreator |
+| Website | incubator.in                                                                                    |
+| Message | Every other answer as text, then the page and referrer                                          |
+
+### One-time setup
+
+1. In Notion, use an internal integration that can **insert content**: the one behind itvidya.com's
+   `NOTION_TOKEN` works. Give it access to the database (**••• → Connections**).
+2. In Vercel (project `incubator`), add `NOTION_LEADS_TOKEN` (that integration's secret) and
+   `NOTION_LEADS_DATABASE_ID=083b6048a7764ddeb3412ade212e0acf`, then redeploy.
+
+Until both are set, the forms answer "This form is not open yet". `NOTION_TOKEN` stays read-only and
+is not used here.
+
+### Spam and limits
+
+A hidden field and a minimum fill time (3 seconds) drop most bots without telling them. There is no
+rate limit yet, because these forms do not use the I2II database.
+
+## Not built yet
+
+- Taking the ₹499 application fee online. Applicants are told the team will email them about it.
+- Emails to applicants; the team follows up from Notion.
