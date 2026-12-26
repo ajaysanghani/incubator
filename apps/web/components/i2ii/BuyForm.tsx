@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { fieldErrors, GuideBuyer } from '@incubator/core';
+import { fieldErrors, GUIDE, GuideBuyer, type Product, type ProductCode } from '@incubator/core';
 import { CONTACT_EVENT, readPerson } from './draft';
 import { Checkbox, focusFirstError, TextField } from './fields';
 import { track } from './track';
@@ -53,7 +53,16 @@ type Status =
   | { kind: 'problem'; message: string }
   | { kind: 'pending' };
 
-export function BuyGuide() {
+/** Lets a link elsewhere on the page choose which product the form is for. */
+export const CHOOSE_EVENT = 'choose-product';
+export const chooseProduct = (code: ProductCode) =>
+  window.dispatchEvent(new CustomEvent(CHOOSE_EVENT, { detail: code }));
+
+/** One checkout form. With several products the buyer picks one first. */
+export function BuyForm({ products }: { products: readonly [Product, ...Product[]] }) {
+  const [chosen, setChosen] = useState<ProductCode>(products[0].productCode);
+  const product = products.find((p) => p.productCode === chosen) ?? products[0];
+  const isGuide = product.productCode === GUIDE.productCode;
   const [values, setValues] = useState({ fullName: '', email: '', mobile: '', acceptTerms: false });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
@@ -74,6 +83,12 @@ export function BuyGuide() {
     prefill();
     window.addEventListener(CONTACT_EVENT, prefill);
     return () => window.removeEventListener(CONTACT_EVENT, prefill);
+  }, []);
+
+  useEffect(() => {
+    const choose = (event: Event) => setChosen((event as CustomEvent<ProductCode>).detail);
+    window.addEventListener(CHOOSE_EVENT, choose);
+    return () => window.removeEventListener(CHOOSE_EVENT, choose);
   }, []);
 
   const set = (key: keyof typeof values, value: string | boolean) => {
@@ -107,8 +122,9 @@ export function BuyGuide() {
   async function buy(event: React.FormEvent) {
     event.preventDefault();
     if (status.kind === 'busy') return;
-    track('guide_purchase_clicked');
-    const check = GuideBuyer.safeParse(values);
+    track(isGuide ? 'guide_purchase_clicked' : 'idea_bank_purchase_clicked');
+    const order = { ...values, product: product.productCode };
+    const check = GuideBuyer.safeParse(order);
     if (!check.success) {
       setErrors(fieldErrors(check.error));
       focusFirstError(form.current);
@@ -118,7 +134,7 @@ export function BuyGuide() {
     setStatus({ kind: 'busy', label: 'Opening secure checkout…' });
     try {
       const [{ ok, body }] = await Promise.all([
-        postJson('/api/i2ii/orders', values),
+        postJson('/api/i2ii/orders', order),
         loadCheckout(),
       ]);
       if (!ok) {
@@ -133,7 +149,7 @@ export function BuyGuide() {
         order_id: body.orderId,
         amount: body.amount,
         currency: body.currency,
-        name: 'I2II by Incubator.in',
+        name: isGuide ? 'I2II by Incubator.in' : 'Incubator.in',
         description: body.name,
         prefill: body.prefill,
         theme: { color: '#0b5cad' },
@@ -147,7 +163,7 @@ export function BuyGuide() {
             setStatus({
               kind: 'problem',
               message:
-                'Payment was not completed, so you do not have the guide yet. If money left your account, request your link below instead of paying again.',
+                'Payment was not completed, so you do not have the PDF yet. If money left your account, request your link below instead of paying again.',
             });
           },
         },
@@ -163,6 +179,31 @@ export function BuyGuide() {
   const busy = status.kind === 'busy';
   return (
     <form ref={form} onSubmit={buy} noValidate className="space-y-4">
+      {products.length > 1 && (
+        <fieldset disabled={busy}>
+          <legend className="mb-2 font-semibold">Which one would you like?</legend>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {products.map((p) => (
+              <label
+                key={p.productCode}
+                className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border-2 border-slate-400 px-4 py-3 has-checked:border-brand has-checked:bg-mist has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+              >
+                <input
+                  type="radio"
+                  name="product"
+                  checked={p.productCode === product.productCode}
+                  onChange={() => setChosen(p.productCode)}
+                  className="size-5 shrink-0 accent-brand"
+                />
+                <span className="font-semibold">
+                  {p.name.replace('Idea Bank ', '')}
+                  <span className="block font-normal text-muted">{p.priceLabel}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <TextField {...text('fullName')} label="Full name" autoComplete="name" />
       <TextField
         {...text('email')}
@@ -193,7 +234,7 @@ export function BuyGuide() {
         aria-disabled={busy}
         className="min-h-12 w-full rounded-lg bg-marigold px-6 text-lg font-semibold text-ink hover:bg-[#ffc95c] aria-disabled:opacity-70"
       >
-        {busy ? status.label : 'Buy now — ₹99'}
+        {busy ? status.label : `Buy now — ${product.priceLabel}`}
       </button>
       <div role="status" className="empty:hidden">
         {status.kind === 'problem' && (

@@ -1,4 +1,4 @@
-import { fieldErrors, GUIDE, GuideBuyer } from '@incubator/core';
+import { fieldErrors, getProduct, GuideBuyer } from '@incubator/core';
 import { features, readConfig } from '@/lib/i2ii/config';
 import { getDb } from '@/lib/i2ii/db';
 import {
@@ -11,21 +11,23 @@ import {
   withinLimit,
 } from '@/lib/i2ii/http';
 import { createOrder } from '@/lib/i2ii/razorpay';
-import { guideIsUploaded } from '@/lib/i2ii/storage';
+import { productIsUploaded } from '@/lib/i2ii/storage';
 
 export const runtime = 'nodejs';
 
-/** Starts a purchase. Price and product come from the server, never from the request. */
+/** Starts a purchase. The request names a product; its price always comes from the server. */
 export async function POST(request: Request) {
-  if (!isSameOrigin(request.headers)) return problem(403, 'Please buy the guide from our site.');
-  // Never take money for a file that is not there.
-  if (!features().sales || !(await guideIsUploaded())) return problem(503, NOT_OPEN);
+  if (!isSameOrigin(request.headers)) return problem(403, 'Please buy from our site.');
+  if (!features().sales) return problem(503, NOT_OPEN);
 
   const parsed = GuideBuyer.safeParse(await readJson(request));
   if (!parsed.success) {
     return problem(422, 'Some details need another look.', fieldErrors(parsed.error));
   }
   const { fullName, email, mobile } = parsed.data;
+  const product = getProduct(parsed.data.product);
+  // Never take money for a file that is not there.
+  if (!(await productIsUploaded(product.productCode))) return problem(503, NOT_OPEN);
 
   try {
     const db = await getDb();
@@ -36,14 +38,15 @@ export async function POST(request: Request) {
       fullName,
       email,
       mobile,
-      productCode: GUIDE.productCode,
-      amount: GUIDE.amount,
-      currency: GUIDE.currency,
+      productCode: product.productCode,
+      amount: product.amount,
+      currency: product.currency,
     });
     const order = await createOrder({
-      amount: GUIDE.amount,
-      currency: GUIDE.currency,
+      amount: product.amount,
+      currency: product.currency,
       purchaseId: purchase.id,
+      productCode: product.productCode,
     });
     await db.attachOrder(purchase.id, order.id);
     await db.track('payment_initiated');
@@ -52,7 +55,7 @@ export async function POST(request: Request) {
       keyId: readConfig().razorpay!.keyId, // the public half of the key pair
       amount: order.amount,
       currency: order.currency,
-      name: GUIDE.name,
+      name: product.name,
       prefill: { name: fullName, email, contact: mobile },
     });
   } catch (error) {

@@ -39,6 +39,9 @@
   --color-night: #0a2a4a;
   --color-mist: #e8f1fa;
   --color-marigold: #f4b740;
+  /* Idea Bank: Series A and Series B */
+  --color-series-a: #5aa2e6;
+  --color-series-b: #2bb3a6;
 }
 /* inline: --font-anek is set on the I2II layout, not on :root */
 @theme inline {
@@ -61,7 +64,16 @@
   stroke-dasharray: 1;
   animation: i2ii-draw 2.2s ease-in-out backwards;
 }
+@keyframes idea-light {
+  from {
+    transform: scale(0.2);
+  }
+}
+.idea-light {
+  animation: idea-light 0.5s ease-out backwards;
+}
 @media (prefers-reduced-motion: reduce) {
+  .idea-light,
   .i2ii-draw {
     animation: none;
   }

@@ -10,6 +10,7 @@ export const site = defineSiteConfig({
         links: [
           { label: 'Home', href: '/' },
           { label: 'I2II: Idea to Income & Impact', href: '/i2ii' },
+          { label: 'Idea Bank', href: '/ideabank' },
         ],
       },
     ],

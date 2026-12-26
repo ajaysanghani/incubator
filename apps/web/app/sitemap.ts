@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${base}/`, changeFrequency: 'weekly', priority: 1 },
     { url: `${base}/i2ii`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/ideabank`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/ecosystem`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${base}${STUDIO_PATH}`, changeFrequency: 'weekly', priority: 0.8 },
     ...COHORT_SLUGS.map((slug) => ({

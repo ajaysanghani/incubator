@@ -7,12 +7,13 @@ const { POST: webhook } = await import('@/app/api/i2ii/webhooks/razorpay/route')
 const { GET: download } = await import('@/app/api/i2ii/download/[token]/route');
 const { getDb } = await import('./db');
 const { hmac, readToken, signToken } = await import('./tokens');
-const { checkGuideAccess, guideToken, reconcilePurchase } = await import('./purchase');
+const { checkGuideAccess, guideToken, reconcilePurchase, recoverPurchasesFor } =
+  await import('./purchase');
 const { features, readConfig } = await import('./config');
 
 type Payment = Record<string, unknown> & { id: string; order_id: string; status: string };
 const payments = new Map<string, Payment>();
-const emails: { to: string[]; text: string; key: string | null }[] = [];
+const emails: { to: string[]; subject: string; text: string; key: string | null }[] = [];
 let captures = 0;
 let emailUp = true;
 let counter = 0;
@@ -25,7 +26,7 @@ async function fakeFetch(input: string | URL | Request, init?: RequestInit): Pro
     if (!emailUp) return new Response('down', { status: 500 });
     const key = new Headers(init?.headers).get('idempotency-key');
     if (!key || !emails.some((e) => e.key === key)) {
-      emails.push({ to: body.to, text: body.text, key });
+      emails.push({ to: body.to, subject: body.subject, text: body.text, key });
     }
     return Response.json({ id: 'email' });
   }
@@ -58,7 +59,7 @@ const post = (url: string, body: unknown, headers: Record<string, string> = {}) 
 
 const config = readConfig().razorpay!;
 
-async function startOrder(email: string) {
+async function startOrder(email: string, product?: string) {
   const res = await order(
     post('/api/i2ii/orders', {
       fullName: 'Ravi Iyer',
@@ -66,6 +67,7 @@ async function startOrder(email: string) {
       mobile: '9876543210',
       acceptTerms: true,
       amount: 1, // must be ignored
+      ...(product && { product }),
     }),
   );
   expect(res.status).toBe(200);
@@ -165,6 +167,59 @@ describe('buying the guide', () => {
     emailUp = true;
     await sendWebhook('order.paid', payment, 'evt_d');
     expect(emails).toHaveLength(1);
+  });
+});
+
+describe('buying the Idea Bank', () => {
+  it.each([
+    ['idea-bank-series-a', 'Series A'],
+    ['idea-bank-series-b', 'Series B'],
+  ])('sells %s at its own price and delivers its own file', async (product, label) => {
+    const started = await startOrder(`${product}@example.com`, product);
+    expect(started.amount).toBe(29900);
+    const payment = pay(started.orderId, { amount: 29900 });
+    const body = await (await confirm(started.orderId, payment.id)).json();
+    expect(body.state).toBe('paid');
+    expect(emails).toHaveLength(1);
+    expect(emails[0]!.subject).toContain(label);
+    expect(emails[0]!.text).toContain('₹299');
+    const file = await get(body.guideUrl.split('/').pop());
+    expect(file.headers.get('content-disposition')).toContain(label);
+  });
+
+  it('does not accept the guide’s price for a series', async () => {
+    const { orderId } = await startOrder('underpaid@example.com', 'idea-bank-series-a');
+    const cheap = pay(orderId, { amount: 9900 });
+    expect((await (await confirm(orderId, cheap.id)).json()).state).toBe('pending');
+    expect((await (await getDb()).getPurchaseByOrder(orderId))!.payment_status).toBe('created');
+  });
+
+  it('refuses a product that does not exist', async () => {
+    const body = { fullName: 'A B', email: 'x@y.in', mobile: '9876543210', acceptTerms: true };
+    expect((await order(post('/x', { ...body, product: 'idea-bank-series-z' }))).status).toBe(422);
+  });
+
+  it('recovers every product a buyer has paid for, and a payment that went unnoticed', async () => {
+    const email = 'collector@example.com';
+    for (const [product, amount] of [
+      ['pre-incubation-guide', 9900],
+      ['idea-bank-series-a', 29900],
+    ] as const) {
+      const { orderId } = await startOrder(email, product);
+      await confirm(orderId, pay(orderId, { amount }).id);
+    }
+    const lost = await startOrder(email, 'idea-bank-series-b');
+    pay(lost.orderId, { amount: 29900 });
+    // Abandoned retries must not hide the others.
+    for (let i = 0; i < 6; i++) await startOrder(email, 'idea-bank-series-b');
+    emails.length = 0;
+
+    await recoverPurchasesFor(email);
+    expect(emails.map((e) => e.subject).sort()).toEqual([
+      'Your Idea Bank: Idea Bank Series A: Start Small',
+      'Your Idea Bank: Idea Bank Series B: Think Big',
+      'Your guide: Pre-Incubation Knowledge & Checklist',
+    ]);
   });
 });
 

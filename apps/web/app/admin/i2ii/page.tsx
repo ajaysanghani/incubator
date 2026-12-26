@@ -27,7 +27,7 @@ const FUNNEL = [
   ['idea_form_started', 'Forms started'],
   ['idea_form_completed', 'Ideas sent'],
   ['payment_initiated', 'Checkouts opened'],
-  ['payment_success', 'Guides sold'],
+  ['payment_success', 'PDFs sold'],
   ['guide_downloaded', 'Downloads'],
 ] as const;
 

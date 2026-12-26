@@ -36,7 +36,7 @@ there anyway).
 
 1. **Supabase project.** Create one (region: Mumbai, `ap-south-1`), on a paid plan for production.
    Auth → Sign In / Providers: turn off "Allow new users to sign up".
-2. **Database.** Run `supabase/migrations/20261221000000_i2ii.sql` once: either paste it into the
+2. **Database.** Run the files in `supabase/migrations` once, in name order: either paste it into the
    SQL editor, or `supabase link --project-ref <ref> && supabase db push`. It creates the tables,
    functions and two private storage buckets.
 3. **Admins.** Auth → Users → Add user (email + password, auto-confirm). Then in the SQL editor:
@@ -82,7 +82,7 @@ Then swap in live keys, create the live webhook, redeploy and make one real ₹9
 
 | Task                               | How                                                                                                                    |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Buyer paid but has no guide        | Dashboard → Guide purchases → "Check payment" (asks Razorpay) or "Email new link"                                      |
+| Buyer paid but has no file         | Dashboard → Purchases → "Check payment" (asks Razorpay) or "Email new link"                                            |
 | Refund                             | Razorpay Dashboard. A full refund ends download access automatically (via webhook)                                     |
 | Revoke every link for one purchase | SQL: `update i2ii_purchases set download_token_reference = gen_random_uuid() where id = …`                             |
 | Delete someone's data on request   | SQL: `delete from i2ii_submissions where email = …` (cascades to notes; purchases keep the payment record for tax law) |

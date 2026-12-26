@@ -8,8 +8,8 @@ export function RecoverForm() {
   if (state.sent) {
     return (
       <p role="status" className="rounded-lg bg-mist p-4">
-        If that address has a paid guide, a new link is on its way. It can take a few minutes; check
-        your spam folder too.
+        If that address has a paid download, a new link is on its way. It can take a few minutes;
+        check your spam folder too.
       </p>
     );
   }

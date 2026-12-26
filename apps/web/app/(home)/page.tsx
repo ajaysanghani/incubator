@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { GUIDE } from '@incubator/core';
+import { GUIDE, IDEA_BANK_A } from '@incubator/core';
 import { GetGuideLink, ShareIdeaLink } from '@/components/i2ii/Actions';
+import { IdeaGrid } from '@/components/ideabank/IdeaGrid';
 import { UntangledLine } from '@/components/i2ii/UntangledLine';
 import { STAGES } from '@/lib/i2ii/content';
 import { jsonLdScript, siteUrl } from '@/lib/seo';
@@ -98,6 +99,12 @@ export default function HomePage() {
               See how it works
             </Link>
           </div>
+          <p className="mt-5 text-lg">
+            No idea yet?{' '}
+            <Link href="/ideabank" className="font-semibold text-brand underline">
+              Start with ten from our Idea Bank, free
+            </Link>
+          </p>
           <div className="mt-12">
             <UntangledLine />
           </div>
@@ -143,6 +150,30 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="ideabank" className="bg-mist">
+        <div className={`${wrap} grid gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:items-center`}>
+          <div>
+            <h2 id="ideabank" className={h2}>
+              Looking for a problem to work on?
+            </h2>
+            <p className="mt-5 max-w-prose text-lg">
+              The Idea Bank holds 200 problems and opportunities across ten verticals, from a
+              neighbourhood service to a moonshot. Each one names who pays and a first test you can
+              run. Ten are free to read now. Two series of 100 cost {IDEA_BANK_A.priceLabel} each.
+            </p>
+            <Link
+              href="/ideabank"
+              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-6 py-3 text-lg font-semibold text-white hover:bg-brand-ink"
+            >
+              Open the Idea Bank
+            </Link>
+          </div>
+          <div className="rounded-2xl bg-night p-5 sm:p-8">
+            <IdeaGrid />
+          </div>
         </div>
       </section>
 

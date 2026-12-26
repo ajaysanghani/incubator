@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ADMIN_PAGE_SIZE, AdminPurchaseQuery } from '@incubator/core';
+import { ADMIN_PAGE_SIZE, AdminPurchaseQuery, getProduct } from '@incubator/core';
 import { ActionForm } from '@/components/admin/ActionForm';
 import {
   AdminHeader,
@@ -15,7 +15,7 @@ import { getDb } from '@/lib/i2ii/db';
 import { fixPurchase } from '../../actions';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Guide purchases' };
+export const metadata: Metadata = { title: 'Purchases' };
 
 const STATUS_LABELS = {
   created: 'Not completed',
@@ -39,7 +39,7 @@ export default async function PurchasesPage({
   return (
     <>
       <AdminHeader admin={admin} current="purchases" />
-      <h1 className="text-2xl font-bold">Guide purchases</h1>
+      <h1 className="text-2xl font-bold">Purchases</h1>
       <form className="mt-6 grid gap-3 rounded-xl bg-white p-4 ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4">
         <label className="text-sm font-medium">
           Name, email or payment ID
@@ -104,6 +104,7 @@ export default async function PurchasesPage({
               <tr>
                 {[
                   'Buyer',
+                  'Product',
                   'Payment',
                   'Reference',
                   'Downloads',
@@ -128,6 +129,7 @@ export default async function PurchasesPage({
                       {p.mobile}
                     </span>
                   </td>
+                  <td className="px-3 py-3">{getProduct(p.product_code).name}</td>
                   <td className="px-3 py-3">
                     <span className="font-medium">{STATUS_LABELS[p.payment_status]}</span>, ₹
                     {p.amount / 100}

@@ -25,7 +25,15 @@ export function SiteHeader({ demo }: { demo: boolean }) {
                 href="/i2ii"
                 className="rounded-md px-3 py-2 text-muted hover:bg-canvas hover:text-ink"
               >
-                I2II: Idea to Income &amp; Impact
+                I2II<span className="max-sm:sr-only">: Idea to Income &amp; Impact</span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/ideabank"
+                className="rounded-md px-3 py-2 text-muted hover:bg-canvas hover:text-ink"
+              >
+                Idea Bank
               </Link>
             </li>
           </ul>

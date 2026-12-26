@@ -226,7 +226,7 @@ test('buying the guide, downloading it and getting the link again', async ({ pag
   await page.goto('/i2ii/guide/recover');
   await page.getByLabel('Email address you used').fill(email);
   await page.getByRole('button', { name: 'Email me a new link' }).click();
-  await expect(page.getByText('If that address has a paid guide')).toBeVisible();
+  await expect(page.getByText('If that address has a paid download')).toBeVisible();
   await expect
     .poll(async () => {
       const res = await request.get(`${SERVICES}/test/emails?to=${encodeURIComponent(email)}`);

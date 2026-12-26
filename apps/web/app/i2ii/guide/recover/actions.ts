@@ -6,7 +6,7 @@ import { Email } from '@incubator/core';
 import { features } from '@/lib/i2ii/config';
 import { getDb } from '@/lib/i2ii/db';
 import { clientIp, NOT_OPEN, TOO_MANY, UNEXPECTED, withinLimit } from '@/lib/i2ii/http';
-import { recoverGuideFor } from '@/lib/i2ii/purchase';
+import { recoverPurchasesFor } from '@/lib/i2ii/purchase';
 
 export type RecoverState = { sent?: boolean; error?: string };
 
@@ -26,7 +26,7 @@ export async function recoverGuide(_: RecoverState, form: FormData): Promise<Rec
     return { error: UNEXPECTED };
   }
   after(() =>
-    recoverGuideFor(email.data).catch((error) => console.error('[i2ii] recover failed', error)),
+    recoverPurchasesFor(email.data).catch((error) => console.error('[i2ii] recover failed', error)),
   );
   return { sent: true };
 }

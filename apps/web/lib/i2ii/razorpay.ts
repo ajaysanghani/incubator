@@ -42,13 +42,18 @@ async function request(path: string, body?: object): Promise<unknown> {
   return res.json();
 }
 
-export async function createOrder(input: { amount: number; currency: string; purchaseId: string }) {
+export async function createOrder(input: {
+  amount: number;
+  currency: string;
+  purchaseId: string;
+  productCode: string;
+}) {
   return Order.parse(
     await request('/orders', {
       amount: input.amount,
       currency: input.currency,
       receipt: input.purchaseId,
-      notes: { product: 'i2ii-guide', purchase_id: input.purchaseId },
+      notes: { product: input.productCode, purchase_id: input.purchaseId },
     }),
   );
 }

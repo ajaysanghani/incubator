@@ -1,12 +1,26 @@
 import 'server-only';
+import type { ProductCode } from '@incubator/core';
 import { readConfig } from './config';
 import { supabaseAdmin } from './db';
 import { placeholderPdf } from './placeholder-pdf';
 
 const ATTACHMENTS = 'i2ii-attachments';
-const GUIDE_BUCKET = 'i2ii-guide';
-const GUIDE_OBJECT = 'pre-incubation-guide.pdf';
-const GUIDE_FILENAME = 'I2II Pre-Incubation Knowledge and Checklist.pdf';
+/** Holds every paid PDF. The name dates from when the guide was the only one. */
+const PRODUCT_BUCKET = 'i2ii-guide';
+const FILES: Record<ProductCode, { object: string; filename: string }> = {
+  'pre-incubation-guide': {
+    object: 'pre-incubation-guide.pdf',
+    filename: 'I2II Pre-Incubation Knowledge and Checklist.pdf',
+  },
+  'idea-bank-series-a': {
+    object: 'idea-bank-series-a.pdf',
+    filename: 'Idea Bank Series A - Start Small.pdf',
+  },
+  'idea-bank-series-b': {
+    object: 'idea-bank-series-b.pdf',
+    filename: 'Idea Bank Series B - Think Big.pdf',
+  },
+};
 /** Long enough to start a download, too short to be worth sharing. */
 const SIGNED_URL_SECONDS = 60;
 
@@ -42,24 +56,26 @@ export async function attachmentDelivery(name: string): Promise<Delivery | null>
   return data ? { url: data.signedUrl } : null;
 }
 
-/** Null until the guide PDF has been uploaded. Demo mode serves a one-page placeholder. */
-export async function guideDelivery(): Promise<Delivery | null> {
-  if (readConfig().demo) return { bytes: placeholderPdf(), filename: GUIDE_FILENAME };
+/** Null until the product's PDF has been uploaded. Demo mode serves a one-page placeholder. */
+export async function productDelivery(code: ProductCode): Promise<Delivery | null> {
+  const { object, filename } = FILES[code];
+  if (readConfig().demo) return { bytes: placeholderPdf(), filename };
   const { data } = await supabaseAdmin()
-    .storage.from(GUIDE_BUCKET)
-    .createSignedUrl(GUIDE_OBJECT, SIGNED_URL_SECONDS, { download: GUIDE_FILENAME });
+    .storage.from(PRODUCT_BUCKET)
+    .createSignedUrl(object, SIGNED_URL_SECONDS, { download: filename });
   return data ? { url: data.signedUrl } : null;
 }
 
-export async function guideIsUploaded(): Promise<boolean> {
+export async function productIsUploaded(code: ProductCode): Promise<boolean> {
   const config = readConfig();
   if (config.demo) return true;
   if (!config.supabase) return false;
+  const { object } = FILES[code];
   try {
     const { data } = await supabaseAdmin()
-      .storage.from(GUIDE_BUCKET)
-      .list('', { search: GUIDE_OBJECT });
-    return Boolean(data?.some((file) => file.name === GUIDE_OBJECT));
+      .storage.from(PRODUCT_BUCKET)
+      .list('', { search: object });
+    return Boolean(data?.some((file) => file.name === object));
   } catch {
     return false;
   }

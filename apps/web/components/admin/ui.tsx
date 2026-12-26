@@ -21,7 +21,7 @@ export function AdminHeader({
 }) {
   const tabs = [
     ['ideas', '/admin/i2ii', 'Ideas'],
-    ['purchases', '/admin/i2ii/purchases', 'Guide purchases'],
+    ['purchases', '/admin/i2ii/purchases', 'Purchases'],
   ] as const;
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line">

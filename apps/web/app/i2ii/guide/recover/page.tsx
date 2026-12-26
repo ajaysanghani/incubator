@@ -4,16 +4,16 @@ import { Contact } from '@/components/i2ii/Contact';
 import { RecoverForm } from './RecoverForm';
 
 export const metadata: Metadata = {
-  title: 'Get your guide link again',
+  title: 'Get your download link again',
   robots: { index: false },
 };
 
 export default function RecoverPage() {
   return (
-    <Article title="Get your guide link again">
+    <Article title="Get your download link again">
       <p>
-        Lost the email, or paid and never received the guide? Enter the email address you used and
-        we will check your payment and send a new link.
+        Lost the email, or paid and never received your guide or Idea Bank? Enter the email address
+        you used and we will check your payments and send a new link for each.
       </p>
       <RecoverForm />
       <p className="text-muted">

@@ -4,7 +4,8 @@ import { Contact } from '@/components/i2ii/Contact';
 
 export const metadata: Metadata = {
   title: 'I2II Privacy Policy',
-  description: 'What I2II collects when you share an idea or buy the guide, and your choices.',
+  description:
+    'What we collect when you share an idea or buy the guide or Idea Bank, and your choices.',
   alternates: { canonical: '/i2ii/privacy' },
 };
 
@@ -12,8 +13,8 @@ export default function PrivacyPage() {
   return (
     <Article title="I2II Privacy Policy">
       <p>
-        This policy covers the I2II pages of Incubator.in: the idea form, the paid guide and the
-        emails that go with them. Last updated 21 December 2026.
+        This policy covers the I2II and Idea Bank pages of Incubator.in: the idea form, the paid
+        guide and Idea Bank, and the emails that go with them. Last updated 26 December 2026.
       </p>
       <h2>What we collect and why</h2>
       <ul>
@@ -23,9 +24,9 @@ export default function PrivacyPage() {
           review your idea and contact you about it and relevant programmes.
         </li>
         <li>
-          <strong>When you buy the guide:</strong> your name, email, mobile number and the payment
-          reference, amount and status. We use these to deliver the guide, help you recover it, and
-          keep the records the law requires.
+          <strong>When you buy the guide or the Idea Bank:</strong> your name, email, mobile number
+          and the payment reference, amount and status. We use these to deliver your PDF, help you
+          recover it, and keep the records the law requires.
         </li>
         <li>
           <strong>When you visit:</strong> anonymous counts, such as how many people started the

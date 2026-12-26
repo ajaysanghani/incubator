@@ -1,5 +1,5 @@
 import 'server-only';
-import { GUIDE } from '@incubator/core';
+import { getProduct, GUIDE } from '@incubator/core';
 import { siteUrl } from '@/lib/seo';
 import { readConfig } from './config';
 import type { Purchase, Submission } from './db';
@@ -10,6 +10,7 @@ interface Message {
   paragraphs: string[];
   button?: { label: string; url: string };
   after?: string[];
+  sign?: string;
   idempotencyKey?: string;
 }
 
@@ -20,10 +21,11 @@ export function escapeHtml(value: string): string {
   );
 }
 
-export function renderEmail({ paragraphs, button, after = [] }: Message) {
+const I2II_SIGN = 'I2II, Idea to Income & Impact, by Incubator.in';
+
+export function renderEmail({ paragraphs, button, after = [], sign = I2II_SIGN }: Message) {
   const p = (text: string) =>
     `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#0f172a">${escapeHtml(text)}</p>`;
-  const sign = 'I2II, Idea to Income & Impact, by Incubator.in';
   const html = [
     '<!doctype html><html lang="en"><body style="margin:0;background:#f8fafc;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif">',
     '<div style="max-width:560px;margin:0 auto;padding:32px 24px;background:#ffffff">',
@@ -125,24 +127,35 @@ export function sendTeamNotification(s: Submission): Promise<boolean> {
   });
 }
 
-export function sendGuideEmail(
+export function sendProductEmail(
   purchase: Purchase,
   url: string,
   options: { idempotencyKey?: string } = {},
 ): Promise<boolean> {
+  const product = getProduct(purchase.product_code);
+  const isGuide = product.productCode === GUIDE.productCode;
+  const noun = isGuide ? 'guide' : 'Idea Bank';
   return send({
     to: purchase.email,
-    subject: `Your guide: ${GUIDE.name}`,
+    subject: `Your ${noun}: ${product.name}`,
     paragraphs: [
       `Hello ${firstName(purchase.customer_name)},`,
-      `Your payment of ${GUIDE.priceLabel} is confirmed and your guide is ready. Payment reference: ${purchase.payment_id}.`,
+      `Your payment of ₹${purchase.amount / 100} is confirmed and your ${noun} is ready. Payment reference: ${purchase.payment_id}.`,
     ],
-    button: { label: 'Download your guide', url },
+    button: { label: `Download your ${noun}`, url },
     after: [
       `The link works for 30 days. After that, request a new one at ${siteUrl()}/i2ii/guide/recover using this email address.`,
-      'A good way to start: read Module 1, then do the self-assessment before anything else.',
-      `If you have not told us about your idea yet, you can do that at ${siteUrl()}/i2ii#share.`,
+      ...(isGuide
+        ? [
+            'A good way to start: read Module 1, then do the self-assessment before anything else.',
+            `If you have not told us about your idea yet, you can do that at ${siteUrl()}/i2ii#share.`,
+          ]
+        : [
+            'A good way to start: follow one vertical from the first chapter to the last, shortlist five ideas, then run the first test on one of them.',
+            `When you have picked an idea, tell us about it at ${siteUrl()}/i2ii#share. Sharing is free.`,
+          ]),
     ],
+    ...(!isGuide && { sign: 'Idea Bank by Incubator.in' }),
     ...options,
   });
 }

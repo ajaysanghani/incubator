@@ -17,7 +17,7 @@ export const runtime = 'nodejs';
 
 /** Called by the browser after checkout. Only a valid signature gets as far as Razorpay. */
 export async function POST(request: Request) {
-  if (!isSameOrigin(request.headers)) return problem(403, 'Please buy the guide from our site.');
+  if (!isSameOrigin(request.headers)) return problem(403, 'Please buy from our site.');
   if (!features().sales) return problem(503, NOT_OPEN);
 
   const parsed = PaymentConfirmation.safeParse(await readJson(request));

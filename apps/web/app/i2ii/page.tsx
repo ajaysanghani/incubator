@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { GUIDE } from '@incubator/core';
 import { GetGuideLink, PageView, ShareIdeaLink } from '@/components/i2ii/Actions';
-import { BuyGuide } from '@/components/i2ii/BuyGuide';
+import { BuyForm } from '@/components/i2ii/BuyForm';
 import { IdeaForm } from '@/components/i2ii/IdeaForm';
 import { Journey } from '@/components/i2ii/Journey';
 import { UntangledLine } from '@/components/i2ii/UntangledLine';
 import { features } from '@/lib/i2ii/config';
 import { AUDIENCES, ENGAGEMENT, FAQS, MODULES, SEO } from '@/lib/i2ii/content';
-import { guideIsUploaded } from '@/lib/i2ii/storage';
+import { productIsUploaded } from '@/lib/i2ii/storage';
 import { jsonLdScript, siteUrl } from '@/lib/seo';
 
 /** Picks up a newly uploaded guide within five minutes. */
@@ -70,7 +70,7 @@ const h2 = 'font-wide text-3xl leading-tight font-bold text-balance sm:text-4xl'
 
 export default async function I2iiPage() {
   const ready = features();
-  const onSale = ready.sales && (await guideIsUploaded());
+  const onSale = ready.sales && (await productIsUploaded(GUIDE.productCode));
 
   return (
     <>
@@ -203,7 +203,7 @@ export default async function I2iiPage() {
             </p>
             <div className="mt-6">
               {onSale ? (
-                <BuyGuide />
+                <BuyForm products={[GUIDE]} />
               ) : (
                 <NotOpenYet title="The guide goes on sale soon">
                   We are finishing the last details. Please check back shortly.
@@ -307,7 +307,7 @@ export default async function I2iiPage() {
               ['/i2ii/privacy', 'Privacy Policy'],
               ['/i2ii/terms', 'Terms'],
               ['/i2ii/refund-policy', 'Refund policy'],
-              ['/i2ii/guide/recover', 'Get your guide link again'],
+              ['/i2ii/guide/recover', 'Get your download link again'],
             ].map(([href, label]) => (
               <li key={href}>
                 <a href={href} className="underline">

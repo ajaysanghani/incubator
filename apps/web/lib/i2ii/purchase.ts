@@ -1,7 +1,7 @@
 import 'server-only';
 import { siteUrl } from '@/lib/seo';
 import { getDb, type PurchaseWithToken } from './db';
-import { sendGuideEmail } from './email';
+import { sendProductEmail } from './email';
 import { capturePayment, fetchOrderPayments, fetchPayment, type RazorpayPayment } from './razorpay';
 import { readToken, signToken } from './tokens';
 
@@ -22,7 +22,7 @@ export const guidePath = (token: string) => `/i2ii/guide/${token}`;
 export type GuideAccess =
   { ok: true; purchase: PurchaseWithToken } | { ok: false; reason: 'invalid' | 'expired' };
 
-/** The only door to the guide: a valid link AND a purchase that is still paid right now. */
+/** The only door to a paid file: a valid link AND a purchase that is still paid right now. */
 export async function checkGuideAccess(token: string): Promise<GuideAccess> {
   const result = readToken(token, 'guide');
   if (!result.ok) return result;
@@ -44,15 +44,19 @@ export async function checkGuideAccess(token: string): Promise<GuideAccess> {
 async function deliverGuide(purchase: PurchaseWithToken): Promise<void> {
   if (purchase.guide_email_sent_at) return;
   const paidAt = purchase.purchased_at ? Date.parse(purchase.purchased_at) : Date.now();
-  const sent = await sendGuideEmail(purchase, siteUrl() + guidePath(guideToken(purchase, paidAt)), {
-    idempotencyKey: `i2ii-guide-${purchase.id}`,
-  });
+  const sent = await sendProductEmail(
+    purchase,
+    siteUrl() + guidePath(guideToken(purchase, paidAt)),
+    {
+      idempotencyKey: `i2ii-guide-${purchase.id}`,
+    },
+  );
   await (await getDb()).recordGuideEmail(purchase.id, sent);
 }
 
 /** A fresh link, for the recovery form and the admin's resend button. */
 export async function resendGuide(purchase: PurchaseWithToken): Promise<boolean> {
-  const sent = await sendGuideEmail(purchase, siteUrl() + guidePath(guideToken(purchase)));
+  const sent = await sendProductEmail(purchase, siteUrl() + guidePath(guideToken(purchase)));
   await (await getDb()).recordGuideEmail(purchase.id, sent);
   return sent;
 }
@@ -108,16 +112,26 @@ export async function reconcilePurchase(purchase: PurchaseWithToken): Promise<Se
   return good ? settlePayment(purchase.payment_order_id, good.id) : { state: 'pending' };
 }
 
-/** Emails a new link to someone who has paid, or finishes a payment whose confirmation was lost. */
-export async function recoverGuideFor(email: string): Promise<void> {
+/**
+ * Emails a new link for every product someone has paid for, and finishes any payment whose
+ * confirmation was lost.
+ */
+export async function recoverPurchasesFor(email: string): Promise<void> {
   const purchases = await (await getDb()).purchasesForEmail(email);
-  const paid = purchases.find((p) => p.payment_status === 'paid');
-  if (paid) {
-    await resendGuide(paid);
-    return;
+  const settled = new Set<string>();
+  for (const purchase of purchases) {
+    if (purchase.payment_status !== 'paid' || settled.has(purchase.product_code)) continue;
+    settled.add(purchase.product_code);
+    await resendGuide(purchase);
   }
   for (const purchase of purchases) {
-    if (purchase.payment_status === 'refunded') continue;
-    if ((await reconcilePurchase(purchase)).state === 'paid') return; // settling sent the email
+    if (!['created', 'failed'].includes(purchase.payment_status)) continue;
+    if (settled.has(purchase.product_code)) continue;
+    // One unreachable order must not stop the others from being checked.
+    const result = await reconcilePurchase(purchase).catch((error) => {
+      console.error('[i2ii] recover failed', error);
+      return null;
+    });
+    if (result?.state === 'paid') settled.add(purchase.product_code); // settling sent the email
   }
 }

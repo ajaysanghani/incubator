@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { GUIDE } from '@incubator/core';
+import { GUIDE, IDEA_BANK_A } from '@incubator/core';
 import { Article } from '@/components/i2ii/Article';
 import { Contact } from '@/components/i2ii/Contact';
 
 export const metadata: Metadata = {
   title: 'I2II Terms',
-  description: 'Terms for sharing an idea with I2II and buying the pre-incubation guide.',
+  description: 'Terms for sharing an idea with I2II and buying the guide or the Idea Bank.',
   alternates: { canonical: '/i2ii/terms' },
 };
 
@@ -14,8 +14,8 @@ export default function TermsPage() {
   return (
     <Article title="I2II Terms">
       <p>
-        These terms apply when you share an idea or buy the {GUIDE.name} on Incubator.in. Last
-        updated 21 December 2026.
+        These terms apply when you share an idea, or buy the {GUIDE.name} (“the guide”) or an Idea
+        Bank series, on Incubator.in. Last updated 26 December 2026.
       </p>
       <h2>Sharing an idea</h2>
       <ul>
@@ -26,15 +26,20 @@ export default function TermsPage() {
         </li>
         <li>A submission does not guarantee a reply, acceptance, incubation or funding.</li>
       </ul>
-      <h2>The guide</h2>
+      <h2>The guide and the Idea Bank</h2>
       <ul>
         <li>
-          The price is {GUIDE.priceLabel}, paid once, for a downloadable PDF. There is no
+          The guide costs {GUIDE.priceLabel}. Idea Bank Series A and Series B cost{' '}
+          {IDEA_BANK_A.priceLabel} each. You pay once for a downloadable PDF. There is no
           subscription.
         </li>
         <li>
-          It is for your personal use. You may print it and fill it in. Please do not resell,
+          Each PDF is for your personal use. You may print it and fill it in. Please do not resell,
           republish or share the file or your download link.
+        </li>
+        <li>
+          You are free to build any venture described in the Idea Bank. Other readers have the same
+          ideas, and we do not promise that any of them will succeed or earn money.
         </li>
         <li>
           It is delivered online: a download button after payment and a link by email. Nothing is
@@ -44,9 +49,9 @@ export default function TermsPage() {
       </ul>
       <h2>Not professional advice</h2>
       <p>
-        The guide and this website are educational. They are not legal, tax, financial or investment
-        advice. Laws, thresholds and procedures change. Confirm what applies to you with a qualified
-        chartered accountant, company secretary or lawyer before you act.
+        The guide, the Idea Bank and this website are educational. They are not legal, tax,
+        financial or investment advice. Laws, thresholds and procedures change. Confirm what applies
+        to you with a qualified chartered accountant, company secretary or lawyer before you act.
       </p>
       <h2>Refunds and questions</h2>
       <p>

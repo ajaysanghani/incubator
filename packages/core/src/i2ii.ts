@@ -148,6 +148,38 @@ export const GUIDE = {
   priceLabel: '₹99',
 } as const;
 
+/** The two paid Idea Bank PDFs (/ideabank). The free ten ideas are published on the page. */
+export const IDEA_BANK_A = {
+  productCode: 'idea-bank-series-a',
+  name: 'Idea Bank Series A: Start Small',
+  amount: 29900,
+  currency: 'INR',
+  priceLabel: '₹299',
+} as const;
+export const IDEA_BANK_B = {
+  productCode: 'idea-bank-series-b',
+  name: 'Idea Bank Series B: Think Big',
+  amount: 29900,
+  currency: 'INR',
+  priceLabel: '₹299',
+} as const;
+
+/** Everything on sale. The server looks prices up here; a request only names a product. */
+export const PRODUCTS = [GUIDE, IDEA_BANK_A, IDEA_BANK_B] as const;
+export type Product = (typeof PRODUCTS)[number];
+export type ProductCode = Product['productCode'];
+const PRODUCT_CODES = [
+  GUIDE.productCode,
+  IDEA_BANK_A.productCode,
+  IDEA_BANK_B.productCode,
+] as const;
+
+export function getProduct(code: string): Product {
+  const product = PRODUCTS.find((p) => p.productCode === code);
+  if (!product) throw new Error(`Unknown product ${code}`);
+  return product;
+}
+
 const required = (label: string, max: number, min = 1) =>
   z
     .string()
@@ -292,6 +324,7 @@ export const GuideBuyer = z.object({
   email: Email,
   mobile: Mobile,
   acceptTerms: mustAccept('Please accept the terms and refund policy'),
+  product: z.enum(PRODUCT_CODES).default(GUIDE.productCode),
 });
 
 export const PaymentConfirmation = z.object({
@@ -300,12 +333,14 @@ export const PaymentConfirmation = z.object({
   razorpay_signature: z.string().regex(/^[a-f0-9]{64}$/),
 });
 
-/** The spec's nine events. The server records the rest itself; browsers may send only these. */
+/** The I2II spec's nine events, plus the Idea Bank's two. The server records the rest itself; browsers may send only these. */
 export const BROWSER_EVENTS = [
   'i2ii_page_view',
   'share_idea_clicked',
   'idea_form_started',
   'guide_purchase_clicked',
+  'idea_bank_viewed',
+  'idea_bank_purchase_clicked',
 ] as const;
 export const SERVER_EVENTS = [
   'idea_form_completed',

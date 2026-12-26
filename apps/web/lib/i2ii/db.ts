@@ -48,6 +48,7 @@ export interface Purchase {
   customer_name: string;
   email: string;
   mobile: string;
+  product_code: string;
   amount: number;
   currency: string;
   payment_order_id: string | null;

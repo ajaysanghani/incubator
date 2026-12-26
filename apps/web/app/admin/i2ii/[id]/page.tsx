@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { SUBMISSION_STATUSES } from '@incubator/core';
+import { getProduct, SUBMISSION_STATUSES } from '@incubator/core';
 import { ActionForm } from '@/components/admin/ActionForm';
 import { AdminHeader, control, formatDate } from '@/components/admin/ui';
 import { requireAdmin } from '@/lib/i2ii/admin-auth';
@@ -185,12 +185,14 @@ export default async function IdeaPage({ params }: { params: Promise<{ id: strin
             </dl>
           </section>
           <section className={card}>
-            <h2 className="text-lg font-semibold">Guide</h2>
-            {purchases.length === 0 && <p className="text-sm text-muted">Has not bought it.</p>}
+            <h2 className="text-lg font-semibold">Purchases</h2>
+            {purchases.length === 0 && (
+              <p className="text-sm text-muted">Has not bought anything.</p>
+            )}
             <ul className="mt-2 space-y-2 text-sm">
               {purchases.map((p) => (
                 <li key={p.id}>
-                  ₹{p.amount / 100}, {p.payment_status},{' '}
+                  {getProduct(p.product_code).name}: ₹{p.amount / 100}, {p.payment_status},{' '}
                   {formatDate(p.purchased_at ?? p.created_at)}
                 </li>
               ))}

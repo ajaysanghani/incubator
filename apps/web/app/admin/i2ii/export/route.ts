@@ -44,6 +44,7 @@ const PURCHASE_COLUMNS = [
   'customer_name',
   'email',
   'mobile',
+  'product_code',
   'payment_status',
   'amount_inr',
   'payment_id',

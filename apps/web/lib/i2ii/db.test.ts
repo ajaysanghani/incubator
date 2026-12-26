@@ -223,6 +223,16 @@ describe('admin queries', () => {
     expect(notBought.rows.map((r) => r.email)).toEqual(['idea-only@example.com']);
     const bought = await db.adminSubmissions({ city: 'nagpur', guide: 'bought' }, 25, 0);
     expect(bought.rows.map((r) => r.email)).toEqual(['both@example.com']);
+
+    // Buying an Idea Bank series is not buying the guide.
+    const other = await db.createPurchase({
+      ...buyer('idea-only@example.com'),
+      productCode: 'idea-bank-series-a',
+    });
+    await db.attachOrder(other.id, 'order_ideabank');
+    await db.markPaid('order_ideabank', 'pay_ideabank', 9900, 'INR');
+    const after = await db.adminSubmissions({ city: 'nagpur', guide: 'bought' }, 25, 0);
+    expect(after.rows.map((r) => r.email)).toEqual(['both@example.com']);
     const noIdea = await db.adminPurchases(
       { status: 'paid', idea: 'not_submitted', q: 'only@' },
       25,
