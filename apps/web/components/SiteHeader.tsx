@@ -15,15 +15,16 @@ export function SiteHeader({ demo }: { demo: boolean }) {
           Demo mode — every organization shown is fictional sample data.
         </p>
       )}
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:py-3.5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-4">
         <Link href="/" className="shrink-0">
           <Image
             src="/brand/incubator-in.svg"
             alt="Incubator.in"
-            width={168}
-            height={40}
+            width={412}
+            height={100}
             priority
-            className="h-7 w-auto min-[360px]:h-8 sm:h-10"
+            // 52px on phones, or as tall as fits beside the menu
+            className="h-[min(52px,calc((100vw-164px)/4.12))] w-auto sm:h-[60px]"
           />
         </Link>
         <nav aria-label="Primary">
@@ -31,7 +32,7 @@ export function SiteHeader({ demo }: { demo: boolean }) {
             <li>
               <Link
                 href="/i2ii"
-                className="rounded-md px-3 py-2 text-muted hover:bg-canvas hover:text-ink"
+                className="whitespace-nowrap rounded-md px-2 py-2 sm:px-3 text-muted hover:bg-canvas hover:text-ink"
               >
                 I2II<span className="max-sm:sr-only">: Idea to Income &amp; Impact</span>
               </Link>
@@ -39,7 +40,7 @@ export function SiteHeader({ demo }: { demo: boolean }) {
             <li>
               <Link
                 href="/ideabank"
-                className="rounded-md px-3 py-2 text-muted hover:bg-canvas hover:text-ink"
+                className="whitespace-nowrap rounded-md px-2 py-2 sm:px-3 text-muted hover:bg-canvas hover:text-ink"
               >
                 Idea Bank
               </Link>
