@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 export function SiteHeader({ demo }: { demo: boolean }) {
@@ -14,9 +15,16 @@ export function SiteHeader({ demo }: { demo: boolean }) {
           Demo mode — every organization shown is fictional sample data.
         </p>
       )}
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-ink">
-          Incubator<span className="text-brand">.in</span>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:py-3.5">
+        <Link href="/" className="shrink-0">
+          <Image
+            src="/brand/incubator-in.svg"
+            alt="Incubator.in"
+            width={168}
+            height={40}
+            priority
+            className="h-7 w-auto min-[360px]:h-8 sm:h-10"
+          />
         </Link>
         <nav aria-label="Primary">
           <ul className="flex items-center gap-1 text-sm font-medium">
