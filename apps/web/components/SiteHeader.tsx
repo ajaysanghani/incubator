@@ -20,11 +20,11 @@ export function SiteHeader({ demo }: { demo: boolean }) {
           <Image
             src="/brand/incubator-in.svg"
             alt="Incubator.in"
-            width={412}
+            width={406}
             height={100}
             priority
             // 52px on phones, or as tall as fits beside the menu
-            className="h-[min(52px,calc((100vw-164px)/4.12))] w-auto sm:h-[60px]"
+            className="h-[min(52px,calc((100vw-164px)/4.06))] w-auto sm:h-[60px]"
           />
         </Link>
         <nav aria-label="Primary">
