@@ -167,7 +167,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         photo: null,
         initials: 'SS',
         line: 'Has built XR for stroke rehabilitation and AR displays for lunar exploration.',
-        bio: 'Computer science graduate of Rutgers University. Co-founded XBoost, a startup linking exoskeleton devices with XR for stroke rehabilitation, funded through NSF I-Corps. Led a project on AR displays for lunar exploration in NASA’s SUITS challenge. Speaker at AWE USA 2023, the Augmented World Expo.',
+        bio: 'Computer science graduate of Rutgers University. Co-founded XBoost, a startup linking exoskeletons with XR for stroke rehabilitation, funded through NSF I-Corps. Led a project on AR displays for lunar exploration in NASA’s SUITS challenge, and interned with the SUITS team at NASA Johnson Space Center. Has also worked on AR for skull surgery at Hoth Intelligence and XR for eye testing at Johns Hopkins University School of Medicine. Speaker at AWE USA 2023, the Augmented World Expo.',
         linkedin: 'https://www.linkedin.com/in/sanjit-singh-66374b6a',
       },
     ],
