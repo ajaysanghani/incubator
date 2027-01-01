@@ -11,6 +11,7 @@ export const site = defineSiteConfig({
           { label: 'Home', href: '/' },
           { label: 'I2II: Idea to Income & Impact', href: '/i2ii' },
           { label: 'Idea Bank', href: '/ideabank' },
+          { label: 'Bharat SaSarjan', href: '/bharat-sasarjan' },
         ],
       },
     ],

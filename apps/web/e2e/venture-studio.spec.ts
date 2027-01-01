@@ -35,6 +35,12 @@ for (const path of PAGES) {
   });
 }
 
+test('the home page links to Bharat SaSarjan', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Explore Bharat SaSarjan' }).click();
+  await expect(page).toHaveURL(BASE);
+});
+
 test('studio page links to each cohort page', async ({ page }) => {
   await page.goto(BASE);
   await page.getByRole('link', { name: 'See the Logistics cohort' }).click();

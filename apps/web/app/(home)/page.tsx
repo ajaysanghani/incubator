@@ -5,6 +5,7 @@ import { GetGuideLink, ShareIdeaLink } from '@/components/i2ii/Actions';
 import { IdeaGrid } from '@/components/ideabank/IdeaGrid';
 import { UntangledLine } from '@/components/i2ii/UntangledLine';
 import { STAGES } from '@/lib/i2ii/content';
+import { COHORTS, COHORT_GROUPS, STUDIO_NAME, STUDIO_PATH } from '@/lib/venture-studio/content';
 import { jsonLdScript, siteUrl } from '@/lib/seo';
 
 const TITLE = 'Incubator.in — India’s virtual incubator for early-stage founders';
@@ -173,6 +174,49 @@ export default function HomePage() {
           </div>
           <div className="rounded-2xl bg-night p-5 sm:p-8">
             <IdeaGrid />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="bharat-sasarjan">
+        <div className={`${wrap} grid gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:items-center`}>
+          <div>
+            <p className="font-wide text-lg font-semibold text-brand">
+              Cohort 1: apply by 31 March 2027
+            </p>
+            <h2 id="bharat-sasarjan" className={`${h2} mt-2`}>
+              {STUDIO_NAME}: build for Bharat with an expert panel
+            </h2>
+            <p className="mt-5 max-w-prose text-lg">
+              Founders, experts, colleges, companies and funders come to one table to solve India’s
+              unsolved problems. Join with an idea for Incubation, or with customers for
+              Acceleration.
+            </p>
+            <Link
+              href={STUDIO_PATH}
+              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-6 py-3 text-lg font-semibold text-white hover:bg-brand-ink"
+            >
+              Explore {STUDIO_NAME}
+            </Link>
+          </div>
+          <div className="grid gap-8 sm:grid-cols-2">
+            {COHORT_GROUPS.map((group) => (
+              <div key={group.id} className="border-t-4 border-brand pt-4">
+                <h3 className="text-xl font-bold">{group.name}</h3>
+                <ul className="mt-2">
+                  {group.slugs.map((slug) => (
+                    <li key={slug}>
+                      <Link
+                        href={`${STUDIO_PATH}/${slug}`}
+                        className="inline-flex min-h-11 items-center text-lg font-semibold text-brand underline"
+                      >
+                        {COHORTS[slug].name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -45,6 +45,15 @@ export function SiteHeader({ demo }: { demo: boolean }) {
                 Idea Bank
               </Link>
             </li>
+            {/* No room beside the logo on phones, where the home page and footer link to it. */}
+            <li className="max-md:hidden">
+              <Link
+                href="/bharat-sasarjan"
+                className="whitespace-nowrap rounded-md px-2 py-2 sm:px-3 text-muted hover:bg-canvas hover:text-ink"
+              >
+                Bharat SaSarjan
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
