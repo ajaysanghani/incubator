@@ -6,7 +6,7 @@ import {
 } from '@incubator/core';
 
 /**
- * Saves Venture SaSarjan Studio form answers as rows in the shared Notion database
+ * Saves Bharat SaSarjan form answers as rows in the shared Notion database
  * "10xGrowth Website Submissions", the same way itvidya.com and 10xgrowth.com do.
  *
  * Uses its own integration (NOTION_LEADS_TOKEN), because NOTION_TOKEN is read-only and

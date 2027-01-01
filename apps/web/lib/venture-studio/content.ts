@@ -1,46 +1,90 @@
 import { z } from 'zod';
 
-/** Copy and data for /venture-sasarjan-studio and its cohort pages. */
+/** Copy and data for /bharat-sasarjan and its cohort pages. */
 
-export const STUDIO_PATH = '/venture-sasarjan-studio';
+export const STUDIO_PATH = '/bharat-sasarjan';
+export const STUDIO_NAME = 'Bharat SaSarjan';
 
-/** Cohort page paths: the vertical, then the lead expert's name. */
-export const COHORT_SLUGS = [
-  'logistics-tamil-rajan',
-  'health-shivam-singla',
-  'education-david-wittenberg',
+/** Where these pages used to live. Everything under it redirects here (see next.config.ts). */
+export const OLD_STUDIO_PATH = '/venture-sasarjan-studio';
+
+/** Horizontals are technologies that serve every sector; verticals are the sectors themselves. */
+export const HORIZONTAL_SLUGS = ['xr-gaming', 'cybersecurity', 'deeptech', 'quantum'] as const;
+export const VERTICAL_SLUGS = [
+  'higher-education',
+  'cancer-care',
+  'logistics',
+  'agriculture',
 ] as const;
-
-/** Earlier cohort paths, redirected permanently to the current ones (see next.config.ts). */
-export const OLD_COHORT_PATHS = {
-  logistics: 'logistics-tamil-rajan',
-  health: 'health-shivam-singla',
-  education: 'education-david-wittenberg',
-} as const satisfies Record<string, (typeof COHORT_SLUGS)[number]>;
+export const COHORT_SLUGS = [...HORIZONTAL_SLUGS, ...VERTICAL_SLUGS] as const;
 export const cohortSlug = z.enum(COHORT_SLUGS);
 export type CohortSlug = z.infer<typeof cohortSlug>;
 
-export interface WhyFact {
+/** Cohort names used in earlier links, redirected permanently to the current ones. */
+export const OLD_COHORT_SLUGS: Record<string, CohortSlug> = {
+  'logistics-tamil-rajan': 'logistics',
+  health: 'cancer-care',
+  'health-shivam-singla': 'cancer-care',
+  education: 'higher-education',
+  'education-david-wittenberg': 'higher-education',
+};
+
+export const COHORT_GROUPS = [
+  {
+    id: 'horizontal',
+    name: 'Horizontal',
+    title: 'Horizontal: technologies that serve every sector',
+    text: 'One breakthrough here can be used in farms, hospitals, colleges and warehouses alike.',
+    slugs: HORIZONTAL_SLUGS,
+  },
+  {
+    id: 'vertical',
+    name: 'Vertical',
+    title: 'Vertical: sectors that touch every family',
+    text: 'Go deep into one field, with panelists who have spent their careers in it.',
+    slugs: VERTICAL_SLUGS,
+  },
+] as const;
+
+export interface Fact {
   stat: string;
   text: string;
   source: string;
   url: string;
 }
 
-export interface Cohort {
-  slug: CohortSlug;
+/** Every panelist has equal standing: there is no lead, and the order means nothing. */
+export interface Panelist {
   name: string;
-  /** Text-safe colour on white (WCAG AA with white text too). */
-  color: string;
-  lead: string;
   role: string;
   /** Path under /public, or null to show initials until a photo is supplied. */
   photo: string | null;
   initials: string;
   line: string;
   bio: string;
+  linkedin?: string;
+}
+
+export interface Opportunity {
+  title: string;
+  text: string;
+  /** Where a factual claim in the text comes from. */
+  source?: { label: string; url: string };
+}
+
+export interface Cohort {
+  slug: CohortSlug;
+  name: string;
+  /** The field as it reads inside a sentence. */
+  topic: string;
+  /** Text-safe colour on white (WCAG AA with white text too). */
+  color: string;
+  /** Empty while the panel is forming. */
+  panelists: Panelist[];
   intro: string;
-  why: WhyFact[];
+  why: Fact[];
+  /** Openings for ventures, where we have mapped them. */
+  opportunities?: Opportunity[];
   /** Outcome challenges: the result we want, never the solution. */
   challenges: string[];
   incubationExample: string;
@@ -49,17 +93,398 @@ export interface Cohort {
 
 export const STUDIO_COLOR = '#b5400c';
 
+/** Why Bharat, why now: shown on the main page. */
+export const BHARAT_FACTS: Fact[] = [
+  {
+    stat: '2.23 lakh',
+    text: 'recognised startups in India by 31 March 2026, with more than 23.36 lakh direct jobs.',
+    source: 'PIB, 17 Apr 2026',
+    url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2253019',
+  },
+  {
+    stat: '₹1 lakh crore',
+    text: 'over six years in the national Research, Development and Innovation scheme.',
+    source: 'PIB, 11 Feb 2026',
+    url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2226469',
+  },
+  {
+    stat: '46.1%',
+    text: 'of India’s workforce earns its living from agriculture, so better tools there reach almost half of all workers.',
+    source: 'PIB factsheet, 12 Aug 2026',
+    url: 'https://pib.gov.in/FactsheetDetails.aspx?Id=150917',
+  },
+];
+
+/** Who co-creates: what each group brings and what it gains. */
+export const STAKEHOLDERS = [
+  {
+    name: 'Founders and students',
+    brings: 'Ideas, energy and first-hand knowledge of the problem',
+    gains: 'Mentors, first customers and a route to funding',
+  },
+  {
+    name: 'Experts',
+    brings: 'Years of experience, as equal members of a panel',
+    gains: 'A hand in ventures that carry their knowledge further',
+  },
+  {
+    name: 'Colleges and researchers',
+    brings: 'Talent, labs and research',
+    gains: 'A path from research paper to real-world use',
+  },
+  {
+    name: 'Companies',
+    brings: 'Real problems, pilots and market access',
+    gains: 'Fresh solutions and future partners',
+  },
+  {
+    name: 'Funders',
+    brings: 'Capital and networks',
+    gains: 'Early sight of ventures shaped with experts',
+  },
+  {
+    name: 'Communities and public bodies',
+    brings: 'Local insight, trust and reach',
+    gains: 'Solutions designed with them, not only for them',
+  },
+] as const;
+
+const DD_NEWS_XR = {
+  label: 'DD News, 26 Oct 2026',
+  url: 'https://ddnews.gov.in/en/beyond-the-screen-how-immersive-technologies-are-reshaping-learning-heritage-and-planning-in-india/',
+};
+
 export const COHORTS: Record<CohortSlug, Cohort> = {
-  'logistics-tamil-rajan': {
-    slug: 'logistics-tamil-rajan',
+  'xr-gaming': {
+    slug: 'xr-gaming',
+    name: 'XR/VR/AR & Gaming',
+    topic: 'XR and gaming',
+    color: '#7c3aed',
+    panelists: [
+      {
+        name: 'Sanjit Singh',
+        role: 'XR engineer and researcher',
+        photo: null,
+        initials: 'SS',
+        line: 'Has built XR for stroke rehabilitation and AR displays for lunar exploration.',
+        bio: 'Computer science graduate of Rutgers University. Co-founded XBoost, a startup linking exoskeleton devices with XR for stroke rehabilitation, funded through NSF I-Corps. Led a project on AR displays for lunar exploration in NASA’s SUITS challenge. Speaker at AWE USA 2023, the Augmented World Expo.',
+        linkedin: 'https://www.linkedin.com/in/sanjit-singh-66374b6a',
+      },
+    ],
+    intro:
+      'Virtual, augmented and mixed reality let people practise, explore and play in ways a flat screen can’t. Help us build XR and games made in Bharat, for Bharat and the world.',
+    why: [
+      {
+        stat: '$7.82 billion',
+        text: 'is the projected size of India’s immersive technology market by 2030, up from about $1.26 billion in 2023.',
+        source: DD_NEWS_XR.label,
+        url: DD_NEWS_XR.url,
+      },
+      {
+        stat: '51.1 crore',
+        text: 'people in India played video games in 2025, and the market crossed $1 billion for the first time.',
+        source: 'Niko Partners, via Outlook Respawn, 13 Aug 2026',
+        url: 'https://respawn.outlookindia.com/amp/story/gaming/gaming-news/indias-gaming-market-crosses-1b-as-players-diversify',
+      },
+      {
+        stat: '20 lakh',
+        text: 'skilled professionals needed by 2030 across animation, visual effects, gaming, comics, XR and related fields.',
+        source: 'PIB, 2 Apr 2026',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2248271',
+      },
+    ],
+    opportunities: [
+      {
+        title: 'Immersive classrooms',
+        text: 'Science, history and language lessons students can step into. IIT Madras is already developing AR and VR learning for rural secondary schools.',
+        source: DD_NEWS_XR,
+      },
+      {
+        title: 'Health training and rehabilitation',
+        text: 'Practice for doctors and nurses without risk to patients, and therapy exercises people want to repeat.',
+      },
+      {
+        title: 'Skills and workplace safety',
+        text: 'Rehearsing dangerous or costly tasks, from welding to fire drills, before doing them for real.',
+      },
+      {
+        title: 'Heritage and tourism',
+        text: 'Monuments and museums anyone can visit from anywhere. The site museums at Hampi and Nalanda already offer virtual tours on a phone.',
+        source: DD_NEWS_XR,
+      },
+      {
+        title: 'Digital twins for cities and industry',
+        text: 'Testing a road, factory or building virtually first. India aims to have a National Digital Twin for major urban centres by 2035.',
+        source: DD_NEWS_XR,
+      },
+      {
+        title: 'Games with Indian stories',
+        text: 'Mobile, PC and console games that draw on our languages, legends and sports, made for players here and abroad.',
+      },
+      {
+        title: 'Games that teach and heal',
+        text: 'Play that builds money skills, exam confidence, fitness or mental wellbeing.',
+      },
+      {
+        title: 'Studios, tools and talent',
+        text: 'Art, testing and development tools for game and XR makers. ₹250 crore is set aside for creator labs in 15,000 secondary schools and 500 colleges.',
+        source: {
+          label: 'PIB, 2 Apr 2026',
+          url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2248271',
+        },
+      },
+    ],
+    challenges: [
+      'What can we design so a student in a village school can explore a science lab as freely as one in a big city?',
+      'What can we build so workers master dangerous tasks before they ever face the danger?',
+      'What can we create so people recovering from a stroke or injury look forward to their daily therapy?',
+      'What can we design so a game made in India is loved by players around the world?',
+      'What can we build so immersive experiences work well on the phones people already own?',
+      'What can we create so India’s monuments and living traditions can be experienced by anyone, anywhere?',
+    ],
+    incubationExample:
+      'A student team aiming to help first-year nursing students feel sure of a procedure before they meet their first patient.',
+    accelerationExample:
+      'A small game studio with a paying audience in one Indian language, ready to reach players in five more.',
+  },
+  cybersecurity: {
+    slug: 'cybersecurity',
+    name: 'Cybersecurity',
+    topic: 'cybersecurity',
+    color: '#0f5e9c',
+    panelists: [],
+    intro:
+      'Payments, health records and classrooms have all moved online, and so have the criminals. Help us make digital life safe for every family and small business.',
+    why: [
+      {
+        stat: '29.4 lakh',
+        text: 'cyber security incidents were reported to CERT-In in 2025 (29,44,248), up from 20.4 lakh in 2024.',
+        source: 'PIB, 24 Mar 2026',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2244504',
+      },
+      {
+        stat: '₹22,495 crore',
+        text: 'was lost to cyber fraud by people in India in 2025, according to Home Ministry data.',
+        source: 'ThePrint, 21 Feb 2026',
+        url: 'https://theprint.in/india/cybercrime-saw-24-spike-in-2025-indians-lost-rs-22495-crore-mainly-in-investment-scams/2859930',
+      },
+      {
+        stat: '₹8,690 crore',
+        text: 'had been saved by 31 January 2026 through the national system for reporting financial cyber fraud. Speed of response matters.',
+        source: 'PIB, 24 Mar 2026',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2244504',
+      },
+    ],
+    challenges: [
+      'What can we design so a first-time internet user can spot a scam before losing money?',
+      'What can we build so a small business is as well protected as a large bank?',
+      'What can we design so stolen money is stopped before it leaves the victim’s reach?',
+      'What can we create so hospitals and colleges keep running even while under attack?',
+      'What can we build so people always know who holds their personal data and why?',
+      'What can we create so far more young people from small towns build careers in cybersecurity?',
+    ],
+    incubationExample:
+      'A team aiming to halve the number of senior citizens in one city who lose money to phone scams.',
+    accelerationExample:
+      'A security service already trusted by paying small businesses in one state, ready to serve exporters across India.',
+  },
+  deeptech: {
+    slug: 'deeptech',
+    name: 'DeepTech',
+    topic: 'deep tech',
+    color: '#9a4a00',
+    panelists: [],
+    intro:
+      'Deep tech turns years of science and engineering into products that are hard to copy. Help us take more of India’s research out of the lab and into people’s lives.',
+    why: [
+      {
+        stat: '₹1 lakh crore',
+        text: 'is the size of the Research, Development and Innovation scheme, spread over six years and launched in November 2025.',
+        source: 'PIB, 11 Feb 2026',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2226469',
+      },
+      {
+        stat: '20 years',
+        text: 'is how long a deep tech venture can now be recognised as a startup, twice the 10 years other startups get.',
+        source: 'YourStory, Feb 2026',
+        url: 'https://yourstory.com/2026/02/govt-includes-deep-tech-startups-in-startup-definition-with-higher-limit-on-years-and-turnover',
+      },
+      {
+        stat: '₹300 crore',
+        text: 'is the turnover limit for deep tech startups, against ₹200 crore for others, so benefits last longer as you grow.',
+        source: 'YourStory, Feb 2026',
+        url: 'https://yourstory.com/2026/02/govt-includes-deep-tech-startups-in-startup-definition-with-higher-limit-on-years-and-turnover',
+      },
+    ],
+    challenges: [
+      'What can we design so far more of the research done in Indian labs reaches the people it could help?',
+      'What can we build so India makes critical components it imports today?',
+      'What can we create so a scientist can become a founder without giving up science?',
+      'What can we design so clean energy is dependable at any hour, in any village?',
+      'What can we build so factories of every size produce more with less waste and no injuries?',
+      'What can we create so new materials and machines are proven in months, not years?',
+    ],
+    incubationExample:
+      'Two researchers with a working lab prototype, aiming to prove it outside the lab with their first industry user.',
+    accelerationExample:
+      'A hardware venture with paid pilots at two factories, ready to move to regular production.',
+  },
+  quantum: {
+    slug: 'quantum',
+    name: 'Quantum',
+    topic: 'quantum technology',
+    color: '#a21caf',
+    panelists: [],
+    intro:
+      'Quantum computing, communication and sensing are still young, so India can help lead from the start. Help us turn that early science into useful ventures.',
+    why: [
+      {
+        stat: '₹6,003.65 crore',
+        text: 'is the outlay of India’s National Quantum Mission, over eight years.',
+        source: 'PIB, 20 Aug 2025',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2158388',
+      },
+      {
+        stat: '1,000 km',
+        text: 'of quantum communication network is already in place, on the way to a target of 2,000 km.',
+        source: 'PIB, 8 Apr 2026',
+        url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2250162',
+      },
+      {
+        stat: '17',
+        text: 'startups were supported by the mission as of April 2026. The field is wide open for new founders.',
+        source: 'PIB, 8 Apr 2026',
+        url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2250162',
+      },
+    ],
+    challenges: [
+      'What can we design so India’s bank, health and defence data stays safe even when quantum computers can break today’s codes?',
+      'What can we build so new medicines and materials are found in a fraction of the time?',
+      'What can we create so any engineering student in India can get hands-on with quantum technology?',
+      'What can we design so illness, minerals or underground water can be detected far earlier and more precisely?',
+      'What can we build so Indian labs no longer wait for imported quantum components?',
+      'What can we create so an ordinary business can tell where quantum will truly help it?',
+    ],
+    incubationExample:
+      'A physics and software team aiming to show one hospital that its records can stay private for decades.',
+    accelerationExample:
+      'A venture already selling quantum lab components to a few institutes, ready to supply many more.',
+  },
+  'higher-education': {
+    slug: 'higher-education',
+    name: 'Higher Education',
+    topic: 'higher education',
+    color: '#2f55d4',
+    panelists: [
+      {
+        name: 'Prof. David Wittenberg',
+        role: 'Chief Innovation Officer, 10xGrowth',
+        photo: '/venture-studio/david-wittenberg.jpg',
+        initials: 'DW',
+        line: '50+ years in innovation across industry and academia, in the US and India.',
+        bio: 'Chief Innovation Officer at 10xGrowth. 50+ years across industry and academia in the US and India; former Professor of Entrepreneurial Innovation in Mumbai; founder of University 4.0 for professors and administrators. Has advised Reliance, Tata Sons, Accenture, Nestlé and SAP on strategy, innovation and Design Thinking.',
+      },
+    ],
+    intro:
+      'Millions of young Indians are in college, and many more want to be. Help us make sure learning leads to real skills, real work and real confidence.',
+    why: [
+      {
+        stat: '4.33 crore',
+        text: 'students were enrolled in higher education in India in 2021-22.',
+        source: 'PIB, 25 Jan 2024 (AISHE 2021-22)',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1999713',
+      },
+      {
+        stat: '28.4',
+        text: 'was the gross enrolment ratio for ages 18 to 23 that year. Fewer than 3 in 10 young people in that age group were in higher education.',
+        source: 'PIB, 25 Jan 2024 (AISHE 2021-22)',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1999713',
+      },
+      {
+        stat: '50%',
+        text: 'is the enrolment ratio that the National Education Policy 2020 aims for by 2035.',
+        source: 'PIB factsheet, 30 Aug 2026',
+        url: 'https://pib.gov.in/FactsheetDetails.aspx?Id=150983',
+      },
+    ],
+    challenges: [
+      'What can we design that will raise India’s higher education participation rate from 28.4 to 50% by 2035?',
+      'What can we create so every graduate leaves college ready to work or to start a venture?',
+      'What can we design so a student’s language or hometown no longer limits what they can learn?',
+      'What can we build so first-generation students finish college as often as anyone else?',
+      'What can we design so teachers and professors keep growing as fast as their students need them to?',
+      'What can we create so we measure what students can actually do, not only what they can recall?',
+    ],
+    incubationExample:
+      'Students aiming to double how many first-generation students from their district apply to college.',
+    accelerationExample:
+      'A venture with paying colleges whose students already find work faster, ready to reach colleges in more states.',
+  },
+  'cancer-care': {
+    slug: 'cancer-care',
+    name: 'Cancer Care',
+    topic: 'cancer care',
+    color: '#c4344c',
+    panelists: [
+      {
+        name: 'Dr. Shivam Singla',
+        role: 'Consultant Medical Oncologist, S.L. Raheja Hospital',
+        photo: '/venture-studio/shivam-singla.jpg',
+        initials: 'SS',
+        line: 'Medical oncologist in Mumbai who has treated 20,000+ cancer patients.',
+        bio: 'Consultant in Medical Oncology, Hematology and Transplant at S.L. Raheja Hospital (a Fortis associate), Mumbai. MD, DNB Medical Oncology, MRCP (SCE) UK. Has treated 20,000+ cancer patients.',
+      },
+    ],
+    intro:
+      'Good cancer care in India still depends on where a family lives and whom they know. Help us bring that care to every family, from first screening to recovery.',
+    why: [
+      {
+        stat: '14.6 lakh',
+        text: 'estimated new cancer cases in India in 2022 (14,61,427), according to ICMR’s National Cancer Registry Programme.',
+        source: 'PIB, 28 Jul 2023',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1943656',
+      },
+      {
+        stat: '39.4%',
+        text: 'of India’s total health spending in 2021-22 was paid by families out of their own pockets, down from 62.6% in 2014-15.',
+        source: 'PIB, 25 Sep 2024 (National Health Accounts)',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2058791',
+      },
+      {
+        stat: '297',
+        text: 'more district day care cancer centres were approved for 2025-26, bringing chemotherapy closer to home.',
+        source: 'PIB, 13 Mar 2026',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2239638',
+      },
+    ],
+    challenges: [
+      'What can we design so far more of India’s estimated 14.6 lakh new cancer cases a year are found at an early stage?',
+      'What can we build so a family in a small town gets the same quality of cancer care as a family in a big city?',
+      'What can we design so no family falls into debt because someone in it needs cancer treatment?',
+      'What can we create so patients complete the treatment they start?',
+      'What can we design so recovery and end-of-life care at home are as good as care in hospital?',
+      'What can we build so caregivers can look after a loved one without losing their own health or income?',
+    ],
+    incubationExample:
+      'A team aiming to cut the days a cancer patient’s family spends travelling and waiting between diagnosis and first treatment.',
+    accelerationExample:
+      'A service with paying customers that already gets biopsy results to families in one district within a day, and wants to reach nearby districts.',
+  },
+  logistics: {
+    slug: 'logistics',
     name: 'Logistics',
+    topic: 'logistics',
     color: '#0e7c86',
-    lead: 'Tamil Rajan',
-    role: 'Co-founder, Cloudhandz',
-    photo: '/venture-studio/tamil-rajan.jpg',
-    initials: 'TR',
-    line: '35+ years in express logistics, e-commerce supply chain and aviation.',
-    bio: 'Mumbai-based logistics and supply chain veteran with 35+ years in express logistics, e-commerce supply chain and aviation. Co-founder of Cloudhandz, earlier co-founded LexCare Global. ISO-certified auditor, IATA Dangerous Goods practitioner, trained in Six Sigma, Kaizen and 5S. Has mentored 20+ startups, one a unicorn, and advises CEOs and leadership teams.',
+    panelists: [
+      {
+        name: 'Tamil Rajan',
+        role: 'Co-founder, Cloudhandz',
+        photo: '/venture-studio/tamil-rajan.jpg',
+        initials: 'TR',
+        line: '35+ years in express logistics, e-commerce supply chain and aviation.',
+        bio: 'Mumbai-based logistics and supply chain veteran with 35+ years in express logistics, e-commerce supply chain and aviation. Co-founder of Cloudhandz, earlier co-founded LexCare Global. ISO-certified auditor, IATA Dangerous Goods practitioner, trained in Six Sigma, Kaizen and 5S. Has mentored 20+ startups, one a unicorn, and advises CEOs and leadership teams.',
+      },
+    ],
     intro:
       'Goods move from farms, factories and warehouses to every home and shop in India. Help us get them there cheaper, faster and cleaner.',
     why: [
@@ -95,95 +520,46 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     accelerationExample:
       'A delivery startup that already restocks neighbourhood stores in one city by the next morning, and wants to do the same in a second city.',
   },
-  'health-shivam-singla': {
-    slug: 'health-shivam-singla',
-    name: 'Health',
-    color: '#c4344c',
-    lead: 'Dr. Shivam Singla',
-    role: 'Consultant Medical Oncologist, S.L. Raheja Hospital',
-    photo: '/venture-studio/shivam-singla.jpg',
-    initials: 'SS',
-    line: 'Medical oncologist in Mumbai who has treated 20,000+ cancer patients.',
-    bio: 'Consultant in Medical Oncology, Hematology and Transplant at S.L. Raheja Hospital (a Fortis associate), Mumbai. MD, DNB Medical Oncology, MRCP (SCE) UK. Has treated 20,000+ cancer patients.',
+  agriculture: {
+    slug: 'agriculture',
+    name: 'Agriculture',
+    topic: 'agriculture',
+    color: '#2e7d32',
+    panelists: [],
     intro:
-      'Good care in India still depends on where a family lives and whom they know. Help us bring that care to every family, from first screening to recovery.',
+      'Farming feeds the country and employs almost half its workers, yet many farm families earn little from it. Help us make farming pay, and last.',
     why: [
       {
-        stat: '14.6 lakh',
-        text: 'estimated new cancer cases in India in 2022 (14,61,427), according to ICMR’s National Cancer Registry Programme.',
-        source: 'PIB, 28 Jul 2023',
-        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1943656',
+        stat: '46.1%',
+        text: 'of India’s workforce depends on agriculture for a living.',
+        source: 'PIB factsheet, 12 Aug 2026',
+        url: 'https://pib.gov.in/FactsheetDetails.aspx?Id=150917',
       },
       {
-        stat: '39.4%',
-        text: 'of India’s total health spending in 2021-22 was paid by families out of their own pockets, down from 62.6% in 2014-15.',
-        source: 'PIB, 25 Sep 2024 (National Health Accounts)',
-        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2058791',
+        stat: '86.21%',
+        text: 'of farm holdings were smaller than two hectares in the 2015-16 agriculture census, so solutions must work on small plots.',
+        source: 'Business Standard, 2 Oct 2018',
+        url: 'https://business-standard.com/article/economy-policy/indian-farm-size-shrank-further-by-6-in-5-years-to-2015-16-census-shows-118100101057_1.html',
       },
       {
-        stat: '1:811',
-        text: 'is India’s estimated doctor-to-population ratio, counting allopathic and AYUSH practitioners and assuming 80% of them are available.',
-        source: 'PIB, 27 Mar 2026',
-        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2245966',
+        stat: '11.59%',
+        text: 'of guava is lost during farm operations alone, before it reaches a market. For tomato it is 8.37%.',
+        source: 'PIB, 1 Aug 2025 (NABCONS study, 2022)',
+        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2151371',
       },
     ],
     challenges: [
-      'What can we design so far more of India’s estimated 14.6 lakh new cancer cases a year are found at an early stage?',
-      'What can we build so a family in a small town gets the same quality of care as a family in a big city?',
-      'What can we design so no family falls into debt because someone in it needs treatment?',
-      'What can we create so patients complete the treatment they start?',
-      'What can we design so recovery and end-of-life care at home are as good as care in hospital?',
-      'What can we build so caregivers can look after a loved one without losing their own health or income?',
+      'What can we design so a family farming less than two hectares earns a steady, dignified income?',
+      'What can we build so far less of each harvest is lost between the field and the market?',
+      'What can we create so farmers grow more with less water and healthier soil?',
+      'What can we design so one bad monsoon no longer pushes a farm family into debt?',
+      'What can we build so farmers know a fair price before they sell, and get it?',
+      'What can we create so young people see farming as a career worth choosing?',
     ],
     incubationExample:
-      'A team aiming to cut the days a cancer patient’s family spends travelling and waiting between diagnosis and first treatment.',
+      'A team aiming to cut the tomatoes that growers in one taluka throw away each season by half.',
     accelerationExample:
-      'A service with paying customers that already gets test results to families in one district within a day, and wants to reach nearby districts.',
-  },
-  'education-david-wittenberg': {
-    slug: 'education-david-wittenberg',
-    name: 'Education',
-    color: '#2f55d4',
-    lead: 'Prof. David Wittenberg',
-    role: 'Chief Innovation Officer, 10xGrowth',
-    photo: '/venture-studio/david-wittenberg.jpg',
-    initials: 'DW',
-    line: '50+ years in innovation across industry and academia, in the US and India.',
-    bio: 'Chief Innovation Officer at 10xGrowth. 50+ years across industry and academia in the US and India; former Professor of Entrepreneurial Innovation in Mumbai; founder of University 4.0 for professors and administrators. Has advised Reliance, Tata Sons, Accenture, Nestlé and SAP on strategy, innovation and Design Thinking.',
-    intro:
-      'Millions of young Indians are in college, and many more want to be. Help us make sure learning leads to real skills, real work and real confidence.',
-    why: [
-      {
-        stat: '4.33 crore',
-        text: 'students were enrolled in higher education in India in 2021-22.',
-        source: 'PIB, 25 Jan 2024 (AISHE 2021-22)',
-        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1999713',
-      },
-      {
-        stat: '28.4',
-        text: 'was the gross enrolment ratio for ages 18 to 23 that year. Fewer than 3 in 10 young people in that age group were in higher education.',
-        source: 'PIB, 25 Jan 2024 (AISHE 2021-22)',
-        url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1999713',
-      },
-      {
-        stat: '50%',
-        text: 'is the enrolment ratio that the National Education Policy 2020 aims for by 2035.',
-        source: 'PIB factsheet, 30 Aug 2026',
-        url: 'https://pib.gov.in/FactsheetDetails.aspx?Id=150983',
-      },
-    ],
-    challenges: [
-      'What can we design that will raise India’s higher education participation rate from 28.4 to 50% by 2035?',
-      'What can we create so every graduate leaves college ready to work or to start a venture?',
-      'What can we design so a student’s language or hometown no longer limits what they can learn?',
-      'What can we build so first-generation students finish college as often as anyone else?',
-      'What can we design so teachers and professors keep growing as fast as their students need them to?',
-      'What can we create so we measure what students can actually do, not only what they can recall?',
-    ],
-    incubationExample:
-      'Students aiming to double how many first-generation students from their district apply to college.',
-    accelerationExample:
-      'A venture with paying colleges whose students already find work faster, ready to reach colleges in more states.',
+      'A venture already serving paying farmer groups in one district, ready to work with groups in three more.',
   },
 };
 
@@ -273,8 +649,12 @@ export const FAQ = [
     'If you don’t have paying customers yet, choose Incubation. If you have customers or revenue, choose Acceleration. Not sure? Pick the closer one and we’ll talk it through in your 1-to-1.',
   ],
   [
-    'My idea isn’t in Logistics, Health or Education. Can I still apply?',
-    'Yes. Tag the venture type that fits you best. New cohorts open as their panels form, and you can also propose a cohort.',
+    'My idea doesn’t fit any of the eight cohorts. Can I still apply?',
+    'Yes. Choose “Another technology or sector” in the form and tag the venture type that fits you best. New cohorts open as their panels form, and you can also propose a cohort.',
+  ],
+  [
+    'What is the difference between Horizontal and Vertical?',
+    'A Horizontal is a technology that can serve many sectors, such as XR or cybersecurity. A Vertical is one sector, such as agriculture or cancer care. If your venture is both, pick the one where you most need help.',
   ],
   [
     'Is this a competition?',
@@ -290,6 +670,6 @@ export const FAQ = [
   ],
   [
     'How can I join as a panelist or CoCreator?',
-    'Each cohort grows to a panel of 5 experts, and we welcome funders, partners and mentors too. Use the “Join as a panelist or CoCreator” form.',
+    'Each cohort has room for 5 panelists, all with equal standing, and we welcome funders, partners and mentors too. Use the “Join as a panelist or CoCreator” form.',
   ],
 ] as const;

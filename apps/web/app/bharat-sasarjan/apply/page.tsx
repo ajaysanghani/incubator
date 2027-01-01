@@ -7,21 +7,28 @@ import { StudioForm } from '@/components/venture-studio/StudioForm';
 import {
   APPLICATION_FEE,
   COHORTS,
+  OLD_COHORT_SLUGS,
   STUDIO_COLOR,
   STUDIO_PATH,
   cohortSlug,
 } from '@/lib/venture-studio/content';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Apply to Venture SaSarjan Studio, Cohort 1 · Incubator.in' },
+  title: { absolute: 'Apply to Bharat SaSarjan, Cohort 1 · Incubator.in' },
   description:
-    'Apply for Incubation or Acceleration in Cohort 1 of Venture SaSarjan Studio. Applications are open from 1 January to 31 March 2027.',
+    'Apply for Incubation or Acceleration in Cohort 1 of Bharat SaSarjan. Applications are open from 1 January to 31 March 2027.',
   alternates: { canonical: `${STUDIO_PATH}/apply` },
 };
 
 const Query = z.object({
   track: z.enum(['incubation', 'acceleration']).optional().catch(undefined),
-  cohort: cohortSlug.optional().catch(undefined),
+  // Links shared before the cohorts were renamed still pick the right one.
+  cohort: z
+    .string()
+    .transform((slug) => OLD_COHORT_SLUGS[slug] ?? slug)
+    .pipe(cohortSlug)
+    .optional()
+    .catch(undefined),
 });
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };

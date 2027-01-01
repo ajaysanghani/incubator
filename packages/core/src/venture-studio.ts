@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** Forms for Venture SaSarjan Studio (/venture-sasarjan-studio): option lists and validation. */
+/** Forms for Bharat SaSarjan (/bharat-sasarjan): option lists and validation. */
 
 /** The 20 venture types from the SaSarjan 200 business ideas deck, easiest to toughest. */
 export const VENTURE_TYPES = [
@@ -28,10 +28,15 @@ export const VENTURE_TYPES = [
 
 export const STUDIO_TRACKS = ['Incubation', 'Acceleration (Traction)'] as const;
 export const STUDIO_COHORTS = [
+  'XR/VR/AR & Gaming',
+  'Cybersecurity',
+  'DeepTech',
+  'Quantum',
+  'Higher Education',
+  'Cancer Care',
   'Logistics',
-  'Health',
-  'Education',
-  'Another vertical or venture type',
+  'Agriculture',
+  'Another technology or sector',
 ] as const;
 export const NOT_SURE = 'Not sure yet';
 export const TEAM_SIZES = ['Just me', '2', '3 to 5', '6 to 10', 'More than 10'] as const;
@@ -145,7 +150,7 @@ export function studioSubmissionType(s: StudioSubmission): string {
 
 /** Plain-text summary of the answers, for the Message column. */
 export function studioSubmissionMessage(s: StudioSubmission): string {
-  const lines: string[] = ['Venture SaSarjan Studio, Cohort 1'];
+  const lines: string[] = ['Bharat SaSarjan, Cohort 1'];
   const add = (label: string, value: string) => value && lines.push(`${label}: ${value}`);
   add('City', s.city);
   if (s.kind === 'apply') {

@@ -6,6 +6,8 @@ import {
   TIMELINE,
   TIMELINE_MONTHS,
   type Cohort,
+  type Fact,
+  type Panelist,
 } from '@/lib/venture-studio/content';
 
 export const wrap = 'mx-auto w-full max-w-6xl px-4 sm:px-6';
@@ -48,13 +50,21 @@ export function CtaRow({ ctas }: { ctas: Cta[] }) {
   );
 }
 
-export function ExpertPhoto({ cohort, size }: { cohort: Cohort; size: 'sm' | 'lg' }) {
-  const px = size === 'lg' ? 132 : 72;
-  if (cohort.photo) {
+export function ExpertPhoto({
+  panelist,
+  color,
+  size,
+}: {
+  panelist: Panelist;
+  color: string;
+  size: 'sm' | 'lg';
+}) {
+  const px = size === 'lg' ? 112 : 64;
+  if (panelist.photo) {
     return (
       <Image
-        src={cohort.photo}
-        alt={cohort.lead}
+        src={panelist.photo}
+        alt={panelist.name}
         width={px}
         height={px}
         className="shrink-0 rounded-full object-cover"
@@ -65,38 +75,31 @@ export function ExpertPhoto({ cohort, size }: { cohort: Cohort; size: 'sm' | 'lg
   return (
     <span
       role="img"
-      aria-label={`${cohort.lead}, photo to come`}
+      aria-label={`${panelist.name}, photo to come`}
       className="font-wide flex shrink-0 items-center justify-center rounded-full font-bold"
       style={{
         width: px,
         height: px,
-        fontSize: size === 'lg' ? 40 : 24,
-        color: cohort.color,
-        background: `color-mix(in srgb, ${cohort.color} 14%, white)`,
+        fontSize: size === 'lg' ? 36 : 24,
+        color,
+        background: `color-mix(in srgb, ${color} 14%, white)`,
       }}
     >
-      {cohort.initials}
+      {panelist.initials}
     </span>
   );
 }
 
-/** Illustration: the panel table with the lead expert in the centre seat, seen over a founder team. */
-export function PanelStage({
-  title,
-  photo,
-  initials,
-}: {
-  title: string;
-  photo: string | null;
-  initials: string;
-}) {
-  const xs = [160, 240, 320, 400, 480];
-  const clip = `vss-face-${initials || 'studio'}`;
+/** Illustration: one panel table with equal seats, seen over a founder team. */
+export function PanelStage({ title, panelists }: { title: string; panelists: Panelist[] }) {
+  const seats = Array.from({ length: PANEL_SIZE }, (_, i) => panelists[i] ?? null);
+  const open = seats.filter((p) => !p).length;
+  const names = panelists.map((p) => p.name).join(', ');
   return (
     <svg
       viewBox="0 0 640 400"
       role="img"
-      aria-label="An expert panel table with the lead expert in the centre seat and four seats joining soon, seen from behind a founder team"
+      aria-label={`A panel table with ${PANEL_SIZE} equal seats, seen from behind a founder team. ${names ? `Seated: ${names}. ` : ''}Open seats: ${open}.`}
       className="block h-auto w-full rounded-2xl"
     >
       <rect width="640" height="400" fill="white" />
@@ -106,71 +109,74 @@ export function PanelStage({
       <text x="320" y="56" textAnchor="middle" fontSize="17" fontWeight="700" fill="#0f172a">
         {title}
       </text>
-      {xs.map((x, i) =>
-        i === 2 ? (
+      {seats.map((p, i) => {
+        const x = 144 + i * 88;
+        if (!p) {
+          return (
+            <g key={x}>
+              <rect
+                x={x - 32}
+                y="118"
+                width="64"
+                height="104"
+                rx="14"
+                fill="none"
+                stroke="#64748b"
+                strokeWidth="2"
+                strokeDasharray="6 6"
+              />
+              <text x={x} y="180" textAnchor="middle" fontSize="30" fill="#64748b">
+                +
+              </text>
+              <text x={x} y="104" textAnchor="middle" fontSize="13" fill="#475569">
+                open seat
+              </text>
+            </g>
+          );
+        }
+        const clip = `panel-face-${i}`;
+        return (
           <g key={x}>
-            <path d={`M${x - 48} 222 q0-38 48-38 q48 0 48 38z`} fill="var(--c)" />
-            {photo ? (
+            <path d={`M${x - 40} 222 q0-34 40-34 q40 0 40 34z`} fill="var(--c)" />
+            <circle cx={x} cy="152" r="34" fill="white" />
+            {p.photo ? (
               <>
                 <clipPath id={clip}>
-                  <circle cx={x} cy="150" r="38" />
+                  <circle cx={x} cy="152" r="34" />
                 </clipPath>
                 <image
-                  href={photo}
-                  x={x - 38}
-                  y="112"
-                  width="76"
-                  height="76"
+                  href={p.photo}
+                  x={x - 34}
+                  y="118"
+                  width="68"
+                  height="68"
                   clipPath={`url(#${clip})`}
                   preserveAspectRatio="xMidYMid slice"
                 />
               </>
             ) : (
-              <>
-                <circle cx={x} cy="150" r="38" fill="white" />
-                <text
-                  x={x}
-                  y="160"
-                  textAnchor="middle"
-                  fontSize="28"
-                  fontWeight="800"
-                  fill="var(--c)"
-                >
-                  {initials}
-                </text>
-              </>
+              <text
+                x={x}
+                y="161"
+                textAnchor="middle"
+                fontSize="25"
+                fontWeight="800"
+                fill="var(--c)"
+              >
+                {p.initials}
+              </text>
             )}
-            <circle cx={x} cy="150" r="38" fill="none" stroke="var(--c)" strokeWidth="4" />
-            <text x={x} y="96" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0f172a">
-              Lead expert
+            <circle cx={x} cy="152" r="34" fill="none" stroke="var(--c)" strokeWidth="4" />
+            <text x={x} y="104" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0f172a">
+              Panelist
             </text>
           </g>
-        ) : (
-          <g key={x}>
-            <rect
-              x={x - 30}
-              y="124"
-              width="60"
-              height="98"
-              rx="14"
-              fill="none"
-              stroke="#64748b"
-              strokeWidth="2"
-              strokeDasharray="6 6"
-            />
-            <text x={x} y="178" textAnchor="middle" fontSize="30" fill="#64748b">
-              +
-            </text>
-            <text x={x} y="110" textAnchor="middle" fontSize="13" fill="#475569">
-              joining soon
-            </text>
-          </g>
-        ),
-      )}
-      <rect x="100" y="218" width="440" height="16" rx="5" fill="#0f172a" />
-      <rect x="112" y="234" width="416" height="62" rx="4" fill="var(--c)" />
+        );
+      })}
+      <rect x="90" y="218" width="460" height="16" rx="5" fill="#0f172a" />
+      <rect x="102" y="234" width="436" height="62" rx="4" fill="var(--c)" />
       <text x="320" y="271" textAnchor="middle" fontSize="15" fontWeight="600" fill="white">
-        Expert panel · grows to {PANEL_SIZE}
+        One table · {PANEL_SIZE} equal seats
       </text>
       <g fill="#0f172a">
         <circle cx="240" cy="342" r="22" />
@@ -184,6 +190,25 @@ export function PanelStage({
         Founder team
       </text>
     </svg>
+  );
+}
+
+/** Three sourced figures. On the coloured-canvas sections the cards are white. */
+export function FactCards({ facts }: { facts: Fact[] }) {
+  return (
+    <ul className="mt-8 grid gap-5 md:grid-cols-3">
+      {facts.map((f) => (
+        <li key={f.stat} className="rounded-2xl bg-white p-6">
+          <p className="font-wide text-4xl leading-none font-bold text-(--c) lg:text-[2.6rem]">
+            {f.stat}
+          </p>
+          <p className="mt-3">{f.text}</p>
+          <a href={f.url} className="mt-2 inline-block text-sm text-muted underline">
+            Source: {f.source}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 

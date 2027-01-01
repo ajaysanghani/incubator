@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { OLD_COHORT_PATHS, STUDIO_PATH } from './lib/venture-studio/content';
+import { OLD_COHORT_SLUGS, OLD_STUDIO_PATH, STUDIO_PATH } from './lib/venture-studio/content';
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -17,12 +17,22 @@ const config: NextConfig = {
   serverExternalPackages: ['@electric-sql/pglite'],
   outputFileTracingExcludes: { '*': ['**/@electric-sql/**', '../../supabase/**'] },
   async redirects() {
-    // Cohort pages moved from /venture-sasarjan-studio/logistics to /…/logistics-tamil-rajan.
-    return Object.entries(OLD_COHORT_PATHS).map(([from, to]) => ({
-      source: `${STUDIO_PATH}/${from}`,
-      destination: `${STUDIO_PATH}/${to}`,
-      permanent: true,
-    }));
+    // These pages moved from /venture-sasarjan-studio, and cohort paths no longer name one expert.
+    const cohorts = Object.entries(OLD_COHORT_SLUGS).flatMap(([from, to]) =>
+      [OLD_STUDIO_PATH, STUDIO_PATH].map((base) => ({
+        source: `${base}/${from}`,
+        destination: `${STUDIO_PATH}/${to}`,
+        permanent: true,
+      })),
+    );
+    return [
+      ...cohorts,
+      {
+        source: `${OLD_STUDIO_PATH}/:path*`,
+        destination: `${STUDIO_PATH}/:path*`,
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

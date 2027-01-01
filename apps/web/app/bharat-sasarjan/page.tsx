@@ -5,6 +5,7 @@ import {
   CtaButton,
   CtaRow,
   ExpertPhoto,
+  FactCards,
   Faq,
   PanelStage,
   Timeline,
@@ -14,17 +15,22 @@ import {
 } from '@/components/venture-studio/parts';
 import {
   APPLICATION_FEE,
+  BHARAT_FACTS,
   COHORTS,
+  COHORT_GROUPS,
   COHORT_SLUGS,
   CTAS,
+  PANEL_SIZE,
+  STAKEHOLDERS,
   STUDIO_COLOR,
   STUDIO_PATH,
   VENTURE_LEVELS,
+  type Cohort,
 } from '@/lib/venture-studio/content';
 
-const TITLE = 'Venture SaSarjan Studio: Incubate and Accelerate ventures for Bharat';
+const TITLE = 'Bharat SaSarjan: Incubate and Accelerate ventures for Bharat';
 const DESCRIPTION =
-  'Apply to Cohort 1 of Venture SaSarjan Studio. Pitch to an expert panel in Logistics, Health or Education, choose Incubation or Acceleration, and grow towards Demo Day in June 2027.';
+  'Bharat SaSarjan brings founders, experts, colleges, companies and funders together to build ventures in XR, cybersecurity, deep tech, quantum, higher education, cancer care, logistics and agriculture.';
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} · Incubator.in` },
@@ -40,19 +46,13 @@ export const metadata: Metadata = {
   },
 };
 
-const PILLARS = [
-  ['People and ideas', 'Founders, students and problem-solvers bring the ideas.'],
-  [
-    'Expertise and organisations',
-    'Experts, colleges, companies and communities bring knowledge and reach.',
-  ],
-  ['Capital', 'Funders and partners bring the resources to build and grow.'],
-] as const;
+/** Shown around the table at the top, in the order the cohorts are listed. */
+const PANELISTS = COHORT_SLUGS.flatMap((slug) => COHORTS[slug].panelists);
 
 const HOW = [
   [
-    'One lead expert to start',
-    'Each panel opens with one lead expert, and grows to five as more panelists join.',
+    'A panel of equals',
+    'Each panel has five seats. No one leads it: every panelist has the same standing and the same voice.',
   ],
   [
     'Pitch, learn, grow',
@@ -76,17 +76,52 @@ const DEMO_DAY = [
   ['What founders can gain', ['Funding conversations', 'Pilots', 'Partners', 'Mentors']],
 ] as const;
 
-export default function VentureStudioPage() {
+function CohortCard({ cohort: c }: { cohort: Cohort }) {
+  return (
+    <li
+      className="flex flex-col gap-3 rounded-2xl border border-line border-t-[6px] bg-white p-5"
+      style={{ borderTopColor: c.color }}
+    >
+      <h4 className="text-xl font-bold" style={{ color: c.color }}>
+        {c.name}
+      </h4>
+      {c.panelists.length === 0 && (
+        <p className="text-muted">Panel forming now. {PANEL_SIZE} seats open.</p>
+      )}
+      {c.panelists.map((p) => (
+        <div key={p.name}>
+          <div className="flex items-center gap-3.5">
+            <ExpertPhoto panelist={p} color={c.color} size="sm" />
+            <div>
+              <p className="font-semibold">{p.name}</p>
+              <p className="text-sm text-muted">Panelist</p>
+            </div>
+          </div>
+          <p className="mt-3 text-muted">{p.line}</p>
+        </div>
+      ))}
+      <Link
+        href={`${STUDIO_PATH}/${c.slug}`}
+        className="mt-auto inline-flex min-h-11 items-center self-start rounded-lg border-2 px-4 py-1.5 font-semibold"
+        style={{ borderColor: c.color }}
+      >
+        See the {c.name} cohort
+      </Link>
+    </li>
+  );
+}
+
+export default function BharatSaSarjanPage() {
   return (
     <div style={{ '--c': STUDIO_COLOR } as React.CSSProperties}>
       <section>
         <div className={`${wrap} grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2`}>
           <div>
             <p className="font-wide text-lg font-semibold text-(--c)">
-              Incubator.in · Cohort 1 opens 1 January 2027
+              Incubator.in · Cohort 1 is open for applications
             </p>
             <h1 className="font-wide mt-3 text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl">
-              Venture SaSarjan Studio: Incubate and Accelerate ventures for Bharat
+              Bharat SaSarjan: Incubate and Accelerate ventures for Bharat
             </h1>
             <p className="mt-5 max-w-xl text-xl text-muted">
               Together, let’s solve the unsolved problems of India.
@@ -102,27 +137,77 @@ export default function VentureStudioPage() {
             </dl>
           </div>
           <div className="order-first lg:order-none">
-            <PanelStage title="Venture SaSarjan Studio" photo={null} initials="" />
+            <PanelStage title="Bharat SaSarjan" panelists={PANELISTS} />
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="meaning" className="bg-canvas">
+      <section aria-labelledby="bharat" className="bg-canvas">
         <div className={`${wrap} py-14 sm:py-20`}>
-          <p className="font-wide text-5xl leading-none font-bold text-(--c) sm:text-7xl">
-            SaSarjan
-          </p>
-          <h2 id="meaning" className={`${h2} mt-3`}>
-            Means co-creation: sa (together) + sarjan (creation)
+          <h2 id="bharat" className={h2}>
+            The opportunity in Bharat
           </h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-3">
-            {PILLARS.map(([title, text]) => (
-              <li key={title} className="border-t-4 border-(--c) pt-3">
-                <h3 className="text-xl font-bold">{title}</h3>
-                <p className="mt-1 text-muted">{text}</p>
+          <p className="mt-4 max-w-3xl text-lg text-muted">
+            India’s villages, small towns and growing cities need better health care, learning, farm
+            incomes and delivery. Each gap is also an opening for a venture, and the talent and
+            public support to fill it are growing.
+          </p>
+          <FactCards facts={BHARAT_FACTS} />
+        </div>
+      </section>
+
+      <section aria-labelledby="stakeholders">
+        <div className={`${wrap} py-14 sm:py-20`}>
+          <h2 id="stakeholders" className={h2}>
+            How we bring everyone to one table
+          </h2>
+          <p className="mt-4 max-w-3xl text-lg text-muted">
+            SaSarjan means co-creation: sa (together) + sarjan (creation). Like a potluck, everyone
+            brings one dish and goes home having shared the whole meal.
+          </p>
+          <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {STAKEHOLDERS.map((s) => (
+              <li key={s.name} className="border-t-4 border-(--c) pt-3">
+                <h3 className="text-xl font-bold">{s.name}</h3>
+                <p className="mt-1">
+                  <b>Bring:</b> {s.brings}
+                </p>
+                <p className="mt-1 text-muted">
+                  <b>Gain:</b> {s.gains}
+                </p>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="cohorts" className="bg-canvas">
+        <div className={`${wrap} py-14 sm:py-20`}>
+          <h2 id="cohorts" className={h2}>
+            Two types of cohort, woven together
+          </h2>
+          <p className="mt-4 max-w-3xl text-lg text-muted">
+            Think of cloth: horizontal and vertical threads make it strong where they cross. XR can
+            train nurses for cancer care, and cybersecurity can protect a college’s records.
+          </p>
+          {COHORT_GROUPS.map((group) => (
+            <div key={group.id} id={group.id} className="mt-10 scroll-mt-24">
+              <h3 className="font-wide text-2xl font-bold">{group.title}</h3>
+              <p className="mt-1 text-muted">{group.text}</p>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {group.slugs.map((slug) => (
+                  <CohortCard key={slug} cohort={COHORTS[slug]} />
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div className="mt-10 flex flex-col items-start gap-3 rounded-2xl border-2 border-dashed border-line bg-white p-6">
+            <h3 className="text-xl font-bold">Take a seat on a panel, or propose a cohort</h3>
+            <p className="text-muted">
+              Panels have {PANEL_SIZE} seats each, and every panelist has equal standing.
+            </p>
+            <CtaButton cta={CTAS.panelist} />
+          </div>
         </div>
       </section>
 
@@ -132,8 +217,8 @@ export default function VentureStudioPage() {
             How it works
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted">
-            Every cohort is led by an expert panel, built around a vertical such as Logistics, or a
-            venture type such as SaaS for Bharat.
+            Every cohort has its own expert panel, built around a technology such as XR or a sector
+            such as Agriculture.
           </p>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {HOW.map(([title, text]) => (
@@ -182,57 +267,7 @@ export default function VentureStudioPage() {
         </div>
       </section>
 
-      <section aria-labelledby="cohorts">
-        <div className={`${wrap} py-14 sm:py-20`}>
-          <h2 id="cohorts" className={h2}>
-            Cohorts open now
-          </h2>
-          <p className="mt-3 text-muted">
-            Each cohort starts with a lead expert. More panelists are joining soon.
-          </p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {COHORT_SLUGS.map((slug) => {
-              const c = COHORTS[slug];
-              return (
-                <li
-                  key={slug}
-                  className="flex flex-col gap-3 rounded-2xl border border-line border-t-[6px] p-5"
-                  style={{ borderTopColor: c.color }}
-                >
-                  <div className="flex items-center gap-3.5">
-                    <ExpertPhoto cohort={c} size="sm" />
-                    <div>
-                      <p className="font-bold" style={{ color: c.color }}>
-                        {c.name}
-                      </p>
-                      <p className="font-semibold">{c.lead}</p>
-                    </div>
-                  </div>
-                  <p className="text-muted">{c.line}</p>
-                  <Link
-                    href={`${STUDIO_PATH}/${slug}`}
-                    className="mt-auto inline-flex min-h-11 items-center self-start rounded-lg border-2 px-4 font-semibold"
-                    style={{ borderColor: c.color }}
-                  >
-                    See the {c.name} cohort
-                  </Link>
-                </li>
-              );
-            })}
-            <li className="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-line p-5">
-              <h3 className="text-xl font-bold">Propose a cohort or join as a panelist</h3>
-              <p className="text-muted">
-                Have deep experience in a vertical or venture type? Help lead the next cohort.
-              </p>
-              <div className="mt-auto">
-                <CtaButton cta={CTAS.panelist} />
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section aria-labelledby="types" className="bg-canvas">
+      <section aria-labelledby="types">
         <div className={`${wrap} py-14 sm:py-20`}>
           <h2 id="types" className={h2}>
             20 venture types, from simple to frontier
@@ -243,7 +278,7 @@ export default function VentureStudioPage() {
           </p>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {VENTURE_LEVELS.map((level, i) => (
-              <li key={level.name} className="rounded-2xl bg-white p-5">
+              <li key={level.name} className="rounded-2xl bg-canvas p-5">
                 <div className="mb-3 flex gap-1" aria-hidden="true">
                   {VENTURE_LEVELS.map((l, j) => (
                     <span

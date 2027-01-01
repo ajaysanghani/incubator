@@ -1,9 +1,19 @@
-# Venture SaSarjan Studio (/venture-sasarjan-studio)
+# Bharat SaSarjan (/bharat-sasarjan)
 
-Pages: the Studio page, one page per cohort (`/logistics-tamil-rajan`, `/health-shivam-singla`,
-`/education-david-wittenberg`; the old `/logistics`, `/health` and `/education` redirect there) and three
-forms (`/apply`, `/webinar`, `/join`). Copy and data live in `apps/web/lib/venture-studio/content.ts`;
-form rules live in `packages/core/src/venture-studio.ts`.
+Formerly Venture SaSarjan Studio; everything under `/venture-sasarjan-studio` redirects here. The code
+folders are still called `venture-studio`.
+
+Pages: the main page, one page per cohort and three forms (`/apply`, `/webinar`, `/join`). Copy and data
+live in `apps/web/lib/venture-studio/content.ts`; form rules live in
+`packages/core/src/venture-studio.ts`.
+
+| Type                      | Cohorts                                                           |
+| ------------------------- | ----------------------------------------------------------------- |
+| Horizontal (technologies) | `/xr-gaming`, `/cybersecurity`, `/deeptech`, `/quantum`           |
+| Vertical (sectors)        | `/higher-education`, `/cancer-care`, `/logistics`, `/agriculture` |
+
+**Panelists are equals.** There is no lead, so cohort paths and headings never name one person. To add a
+panelist, add an entry to that cohort's `panelists`.
 
 ## Forms → Notion
 
@@ -45,3 +55,5 @@ rate limit yet, because these forms do not use the I2II database.
 Each cohort lists outcome challenges, not solutions: the result we want, phrased as "What can we
 design so …?". Naming a solution ("learning in Indian languages") turns innovation into engineering.
 Use a number only when it has a source on the page.
+
+`opportunities` (XR and gaming so far) is the place for concrete openings. Link a source for any fact in them.

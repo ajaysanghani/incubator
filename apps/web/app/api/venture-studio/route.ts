@@ -4,7 +4,7 @@ import { leadsOpen, saveStudioLead } from '@/lib/venture-studio/leads';
 
 export const runtime = 'nodejs';
 
-/** Venture SaSarjan Studio forms: apply, webinar registration and panelist interest. */
+/** Bharat SaSarjan forms: apply, webinar registration and panelist interest. */
 export async function POST(request: Request) {
   if (!isSameOrigin(request.headers)) return problem(403, 'Please submit the form from our site.');
   if (!leadsOpen()) return problem(503, 'This form is not open yet. Please check back soon.');

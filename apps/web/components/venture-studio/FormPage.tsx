@@ -22,7 +22,7 @@ export function FormPage({
         <div className={`${wrap} py-10 sm:py-14`}>
           <p className="font-wide text-lg font-semibold">
             <Link href={STUDIO_PATH} className="underline">
-              Venture SaSarjan Studio
+              Bharat SaSarjan
             </Link>
           </p>
           <h1 className="font-wide mt-3 max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl">

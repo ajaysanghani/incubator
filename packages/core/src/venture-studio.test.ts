@@ -18,7 +18,7 @@ const application = {
   teamSize: '3 to 5',
 };
 
-describe('Venture SaSarjan Studio forms', () => {
+describe('Bharat SaSarjan forms', () => {
   it('lists 20 distinct venture types', () => {
     expect(new Set(VENTURE_TYPES).size).toBe(20);
   });

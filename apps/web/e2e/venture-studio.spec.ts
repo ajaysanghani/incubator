@@ -1,12 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const BASE = '/venture-sasarjan-studio';
+const BASE = '/bharat-sasarjan';
 const PAGES = [
   BASE,
-  `${BASE}/logistics-tamil-rajan`,
-  `${BASE}/health-shivam-singla`,
-  `${BASE}/education-david-wittenberg`,
+  `${BASE}/xr-gaming`,
+  `${BASE}/cybersecurity`,
+  `${BASE}/deeptech`,
+  `${BASE}/quantum`,
+  `${BASE}/higher-education`,
+  `${BASE}/cancer-care`,
+  `${BASE}/logistics`,
+  `${BASE}/agriculture`,
   `${BASE}/apply`,
   `${BASE}/webinar`,
   `${BASE}/join`,
@@ -33,16 +38,23 @@ for (const path of PAGES) {
 test('studio page links to each cohort page', async ({ page }) => {
   await page.goto(BASE);
   await page.getByRole('link', { name: 'See the Logistics cohort' }).click();
-  await expect(page).toHaveURL(`${BASE}/logistics-tamil-rajan`);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Logistics cohort, led by Tamil Rajan',
-  );
+  await expect(page).toHaveURL(`${BASE}/logistics`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Logistics cohort');
 });
 
-test('old cohort paths redirect permanently to the new ones', async ({ request }) => {
-  const res = await request.get(`${BASE}/education`, { maxRedirects: 0 });
-  expect(res.status()).toBe(308);
-  expect(res.headers().location).toBe(`${BASE}/education-david-wittenberg`);
+test('old addresses redirect permanently to the new ones', async ({ request }) => {
+  const moved = {
+    '/venture-sasarjan-studio': BASE,
+    '/venture-sasarjan-studio/apply?track=incubation': `${BASE}/apply?track=incubation`,
+    '/venture-sasarjan-studio/health-shivam-singla': `${BASE}/cancer-care`,
+    '/venture-sasarjan-studio/education': `${BASE}/higher-education`,
+    '/venture-sasarjan-studio/logistics': `${BASE}/logistics`,
+  };
+  for (const [from, to] of Object.entries(moved)) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers().location, from).toBe(to);
+  }
 });
 
 test('an unknown cohort is a 404', async ({ page }) => {
@@ -54,9 +66,11 @@ test('an application with missing answers shows errors and focuses the first one
   page,
 }) => {
   await page.goto(`${BASE}/apply?track=incubation&cohort=health-shivam-singla`);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Apply to the Health cohort');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Apply to the Cancer Care cohort',
+  );
   await expect(page.getByLabel('Track')).toHaveValue('Incubation');
-  await expect(page.getByLabel('Cohort')).toHaveValue('Health');
+  await expect(page.getByLabel('Cohort')).toHaveValue('Cancer Care');
   await page.getByRole('button', { name: 'Send my application' }).click();
   await expect(page.getByLabel('Venture type')).toBeFocused();
   await expect(page.getByText('Please choose a venture type.')).toBeVisible();

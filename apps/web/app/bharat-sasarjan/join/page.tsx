@@ -4,9 +4,9 @@ import { StudioForm } from '@/components/venture-studio/StudioForm';
 import { PANEL_SIZE, STUDIO_COLOR, STUDIO_PATH } from '@/lib/venture-studio/content';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Join as a panelist or CoCreator · Venture SaSarjan Studio' },
+  title: { absolute: 'Join as a panelist or CoCreator · Bharat SaSarjan' },
   description:
-    'Join Venture SaSarjan Studio as a panelist, mentor, funder, partner or collaborator, and help founders build ventures for Bharat.',
+    'Join Bharat SaSarjan as a panelist, mentor, funder, partner or collaborator, and help founders build ventures for Bharat.',
   alternates: { canonical: `${STUDIO_PATH}/join` },
 };
 
@@ -17,8 +17,8 @@ export default function JoinPage() {
       title="Join as a panelist or CoCreator"
       intro={
         <p>
-          Each cohort grows to a panel of {PANEL_SIZE} experts, and Demo Day brings together our
-          Ecosystem of CoCreators. Tell us how you would like to take part.
+          Each cohort has room for {PANEL_SIZE} panelists, all with equal standing, and Demo Day
+          brings together our Ecosystem of CoCreators. Tell us how you would like to take part.
         </p>
       }
       aside={

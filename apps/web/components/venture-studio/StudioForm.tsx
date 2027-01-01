@@ -192,7 +192,7 @@ export function StudioForm({ kind, initial = {} }: { kind: StudioFormKind; initi
           {text('expertise', 'Area of expertise', {
             required: true,
             maxLength: 300,
-            hint: 'For example a vertical such as Logistics, or a venture type such as SaaS for Bharat.',
+            hint: 'For example a technology such as Quantum, or a sector such as Agriculture.',
           })}
           {text('linkedin', 'LinkedIn profile', { maxLength: 300, hint: 'Start with https://' })}
           {text('message', 'Anything else you would like us to know', {
@@ -224,7 +224,7 @@ export function StudioForm({ kind, initial = {} }: { kind: StudioFormKind; initi
       </fieldset>
 
       <p className="text-[0.95rem] text-muted">
-        We use these details only to get back to you about Venture SaSarjan Studio.
+        We use these details only to get back to you about Bharat SaSarjan.
       </p>
       {failure && (
         <p role="alert" className="font-semibold text-red-700">

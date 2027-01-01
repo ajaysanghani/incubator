@@ -4,9 +4,9 @@ import { StudioForm } from '@/components/venture-studio/StudioForm';
 import { STUDIO_COLOR, STUDIO_PATH } from '@/lib/venture-studio/content';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Register for the 20 January webinar · Venture SaSarjan Studio' },
+  title: { absolute: 'Register for the 20 January webinar · Bharat SaSarjan' },
   description:
-    'Register for the Venture SaSarjan Studio launch webinar on 20 January 2027. Meet the lead experts and learn how Cohort 1 works.',
+    'Register for the Bharat SaSarjan launch webinar on 20 January 2027. Meet the panelists and learn how Cohort 1 works.',
   alternates: { canonical: `${STUDIO_PATH}/webinar` },
 };
 
@@ -17,7 +17,7 @@ export default function WebinarPage() {
       title="Register for the 20 January webinar"
       intro={
         <p>
-          The launch webinar opens Cohort 1. Meet the lead experts, hear how the panels work and ask
+          The launch webinar opens Cohort 1. Meet the panelists, hear how the panels work and ask
           your questions before you apply.
         </p>
       }
