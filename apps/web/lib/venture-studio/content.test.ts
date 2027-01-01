@@ -5,7 +5,7 @@ import {
   COHORT_SLUGS,
   FAQ,
   OLD_COHORT_SLUGS,
-  PANEL_SIZE,
+  STAKEHOLDERS,
   TIMELINE,
   VENTURE_LEVELS,
   cohortSlug,
@@ -46,11 +46,10 @@ describe('Bharat SaSarjan content', () => {
     expect(COHORT_SLUGS.map((slug) => COHORTS[slug].name)).toEqual(STUDIO_COHORTS.slice(0, -1));
   });
 
-  it('never ranks panelists, and fits each panel in its seats', () => {
-    for (const slug of COHORT_SLUGS) {
-      expect(COHORTS[slug].panelists.length).toBeLessThanOrEqual(PANEL_SIZE);
-    }
-    expect(JSON.stringify([COHORTS, FAQ])).not.toMatch(/lead (expert|accelerator|panelist)/i);
+  it('never ranks or counts panelists in the copy', () => {
+    expect(JSON.stringify([COHORTS, FAQ, STAKEHOLDERS])).not.toMatch(
+      /lead (expert|accelerator|panelist)|equal|seats?\b|\d+ panelists/i,
+    );
   });
 
   it('gives every cohort page the same number of facts and challenges, phrased as outcomes', () => {
@@ -58,6 +57,8 @@ describe('Bharat SaSarjan content', () => {
       const c = COHORTS[slug];
       expect(c.why).toHaveLength(3);
       expect(c.challenges).toHaveLength(6);
+      // Rows of four on a wide screen.
+      expect(c.opportunities.length % 4).toBe(0);
       for (const q of c.challenges) expect(q).toMatch(/^What can we .+\?$/);
     }
   });
@@ -68,6 +69,5 @@ describe('Bharat SaSarjan content', () => {
 
   it('keeps the timeline inside January to June', () => {
     for (const row of TIMELINE) expect(row.start + row.span).toBeLessThanOrEqual(6);
-    expect(PANEL_SIZE).toBe(5);
   });
 });

@@ -20,7 +20,6 @@ import {
   COHORT_GROUPS,
   COHORT_SLUGS,
   CTAS,
-  PANEL_SIZE,
   STAKEHOLDERS,
   STUDIO_COLOR,
   STUDIO_PATH,
@@ -51,8 +50,8 @@ const PANELISTS = COHORT_SLUGS.flatMap((slug) => COHORTS[slug].panelists);
 
 const HOW = [
   [
-    'A panel of equals',
-    'Each panel has five seats. No one leads it: every panelist has the same standing and the same voice.',
+    'Meet your panel',
+    'Each panel brings together people who know the field well, and welcomes new panelists as it grows.',
   ],
   [
     'Pitch, learn, grow',
@@ -85,27 +84,32 @@ function CohortCard({ cohort: c }: { cohort: Cohort }) {
       <h4 className="text-xl font-bold" style={{ color: c.color }}>
         {c.name}
       </h4>
-      {c.panelists.length === 0 && (
-        <p className="text-muted">Panel forming now. {PANEL_SIZE} seats open.</p>
-      )}
+      <p className="text-muted">{c.summary}</p>
       {c.panelists.map((p) => (
-        <div key={p.name}>
-          <div className="flex items-center gap-3.5">
-            <ExpertPhoto panelist={p} color={c.color} size="sm" />
-            <div>
-              <p className="font-semibold">{p.name}</p>
-              <p className="text-sm text-muted">Panelist</p>
-            </div>
+        <div key={p.name} className="flex items-center gap-3.5">
+          <ExpertPhoto panelist={p} color={c.color} size="sm" />
+          <div>
+            <p className="font-semibold">{p.name}</p>
+            <p className="text-sm text-muted">{p.role}</p>
           </div>
-          <p className="mt-3 text-muted">{p.line}</p>
         </div>
       ))}
+      {c.panelists.length === 0 && (
+        <p>
+          <a
+            href={CTAS.panelist.href}
+            className="inline-flex min-h-11 items-center font-semibold underline"
+          >
+            Join this panel
+          </a>
+        </p>
+      )}
       <Link
         href={`${STUDIO_PATH}/${c.slug}`}
         className="mt-auto inline-flex min-h-11 items-center self-start rounded-lg border-2 px-4 py-1.5 font-semibold"
         style={{ borderColor: c.color }}
       >
-        See the {c.name} cohort
+        See cohort<span className="sr-only">: {c.name}</span>
       </Link>
     </li>
   );
@@ -159,7 +163,7 @@ export default function BharatSaSarjanPage() {
       <section aria-labelledby="stakeholders">
         <div className={`${wrap} py-14 sm:py-20`}>
           <h2 id="stakeholders" className={h2}>
-            How we bring everyone to one table
+            How we bring everyone together
           </h2>
           <p className="mt-4 max-w-3xl text-lg text-muted">
             SaSarjan means co-creation: sa (together) + sarjan (creation). Like a potluck, everyone
@@ -202,9 +206,10 @@ export default function BharatSaSarjanPage() {
             </div>
           ))}
           <div className="mt-10 flex flex-col items-start gap-3 rounded-2xl border-2 border-dashed border-line bg-white p-6">
-            <h3 className="text-xl font-bold">Take a seat on a panel, or propose a cohort</h3>
+            <h3 className="text-xl font-bold">Join a panel, or propose a cohort</h3>
             <p className="text-muted">
-              Panels have {PANEL_SIZE} seats each, and every panelist has equal standing.
+              Know one of these fields well? We’re inviting panelists, mentors, funders and
+              partners.
             </p>
             <CtaButton cta={CTAS.panelist} />
           </div>

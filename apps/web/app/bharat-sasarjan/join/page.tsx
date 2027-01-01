@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { FormPage } from '@/components/venture-studio/FormPage';
 import { StudioForm } from '@/components/venture-studio/StudioForm';
-import { PANEL_SIZE, STUDIO_COLOR, STUDIO_PATH } from '@/lib/venture-studio/content';
+import { STUDIO_COLOR, STUDIO_PATH } from '@/lib/venture-studio/content';
 
 export const metadata: Metadata = {
   title: { absolute: 'Join as a panelist or CoCreator · Bharat SaSarjan' },
@@ -17,8 +17,8 @@ export default function JoinPage() {
       title="Join as a panelist or CoCreator"
       intro={
         <p>
-          Each cohort has room for {PANEL_SIZE} panelists, all with equal standing, and Demo Day
-          brings together our Ecosystem of CoCreators. Tell us how you would like to take part.
+          We’re inviting experts to every panel, and funders, mentors and partners to our Ecosystem
+          of CoCreators. Tell us how you would like to take part.
         </p>
       }
       aside={

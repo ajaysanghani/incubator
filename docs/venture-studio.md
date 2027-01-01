@@ -12,7 +12,8 @@ live in `apps/web/lib/venture-studio/content.ts`; form rules live in
 | Horizontal (technologies) | `/xr-gaming`, `/cybersecurity`, `/deeptech`, `/quantum`           |
 | Vertical (sectors)        | `/higher-education`, `/cancer-care`, `/logistics`, `/agriculture` |
 
-**Panelists are equals.** There is no lead, so cohort paths and headings never name one person. To add a
+**Panels.** There is no lead, so cohort paths and headings never name one person. The pages invite
+new panelists without stating a panel size or comparing panelists. To add a
 panelist, add an entry to that cohort's `panelists`.
 
 ## Forms → Notion
@@ -56,4 +57,4 @@ Each cohort lists outcome challenges, not solutions: the result we want, phrased
 design so …?". Naming a solution ("learning in Indian languages") turns innovation into engineering.
 Use a number only when it has a source on the page.
 
-`opportunities` (XR and gaming so far) is the place for concrete openings. Link a source for any fact in them.
+`opportunities` is the place for concrete openings. Link a source for any fact in them.

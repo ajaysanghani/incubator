@@ -2,7 +2,6 @@ import Image from 'next/image';
 import {
   APPLICANT_GETS,
   FAQ,
-  PANEL_SIZE,
   TIMELINE,
   TIMELINE_MONTHS,
   type Cohort,
@@ -90,16 +89,16 @@ export function ExpertPhoto({
   );
 }
 
-/** Illustration: one panel table with equal seats, seen over a founder team. */
+/** Illustration: the panel at its table, with a chair kept for the next panelist, over a founder team. */
 export function PanelStage({ title, panelists }: { title: string; panelists: Panelist[] }) {
-  const seats = Array.from({ length: PANEL_SIZE }, (_, i) => panelists[i] ?? null);
-  const open = seats.filter((p) => !p).length;
+  const seats = [...panelists, null];
+  const step = Math.min(96, 440 / seats.length);
   const names = panelists.map((p) => p.name).join(', ');
   return (
     <svg
       viewBox="0 0 640 400"
       role="img"
-      aria-label={`A panel table with ${PANEL_SIZE} equal seats, seen from behind a founder team. ${names ? `Seated: ${names}. ` : ''}Open seats: ${open}.`}
+      aria-label={`${names ? `Panelists at a table: ${names}. An` : 'A panel table with an'} empty chair invites the next panelist. A founder team sits in front.`}
       className="block h-auto w-full rounded-2xl"
     >
       <rect width="640" height="400" fill="white" />
@@ -110,10 +109,10 @@ export function PanelStage({ title, panelists }: { title: string; panelists: Pan
         {title}
       </text>
       {seats.map((p, i) => {
-        const x = 144 + i * 88;
+        const x = 320 + (i - (seats.length - 1) / 2) * step;
         if (!p) {
           return (
-            <g key={x}>
+            <g key={i}>
               <rect
                 x={x - 32}
                 y="118"
@@ -129,14 +128,14 @@ export function PanelStage({ title, panelists }: { title: string; panelists: Pan
                 +
               </text>
               <text x={x} y="104" textAnchor="middle" fontSize="13" fill="#475569">
-                open seat
+                Join us
               </text>
             </g>
           );
         }
         const clip = `panel-face-${i}`;
         return (
-          <g key={x}>
+          <g key={i}>
             <path d={`M${x - 40} 222 q0-34 40-34 q40 0 40 34z`} fill="var(--c)" />
             <circle cx={x} cy="152" r="34" fill="white" />
             {p.photo ? (
@@ -176,7 +175,7 @@ export function PanelStage({ title, panelists }: { title: string; panelists: Pan
       <rect x="90" y="218" width="460" height="16" rx="5" fill="#0f172a" />
       <rect x="102" y="234" width="436" height="62" rx="4" fill="var(--c)" />
       <text x="320" y="271" textAnchor="middle" fontSize="15" fontWeight="600" fill="white">
-        One table · {PANEL_SIZE} equal seats
+        Expert panel
       </text>
       <g fill="#0f172a">
         <circle cx="240" cy="342" r="22" />

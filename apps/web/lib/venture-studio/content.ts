@@ -53,14 +53,13 @@ export interface Fact {
   url: string;
 }
 
-/** Every panelist has equal standing: there is no lead, and the order means nothing. */
+/** There is no lead panelist, and the order means nothing. */
 export interface Panelist {
   name: string;
   role: string;
   /** Path under /public, or null to show initials until a photo is supplied. */
   photo: string | null;
   initials: string;
-  line: string;
   bio: string;
   linkedin?: string;
 }
@@ -79,12 +78,14 @@ export interface Cohort {
   topic: string;
   /** Text-safe colour on white (WCAG AA with white text too). */
   color: string;
+  /** One line for the cohort's card on the main page. */
+  summary: string;
   /** Empty while the panel is forming. */
   panelists: Panelist[];
   intro: string;
   why: Fact[];
-  /** Openings for ventures, where we have mapped them. */
-  opportunities?: Opportunity[];
+  /** Openings for ventures: where one could start. */
+  opportunities: Opportunity[];
   /** Outcome challenges: the result we want, never the solution. */
   challenges: string[];
   incubationExample: string;
@@ -124,7 +125,7 @@ export const STAKEHOLDERS = [
   },
   {
     name: 'Experts',
-    brings: 'Years of experience, as equal members of a panel',
+    brings: 'Years of experience and honest guidance',
     gains: 'A hand in ventures that carry their knowledge further',
   },
   {
@@ -159,6 +160,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     slug: 'xr-gaming',
     name: 'XR/VR/AR & Gaming',
     topic: 'XR and gaming',
+    summary: 'Learning, healing, training and play in immersive worlds.',
     color: '#7c3aed',
     panelists: [
       {
@@ -166,7 +168,6 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         role: 'XR engineer and researcher',
         photo: '/venture-studio/sanjit-singh.jpg',
         initials: 'SS',
-        line: 'Has built XR for stroke rehabilitation and AR displays for lunar exploration.',
         bio: 'Computer science graduate of Rutgers University. Co-founded XBoost, a startup linking exoskeletons with XR for stroke rehabilitation, funded through NSF I-Corps. Led a project on AR displays for lunar exploration in NASA’s SUITS challenge, and interned with the SUITS team at NASA Johnson Space Center. Has also worked on AR for skull surgery at Hoth Intelligence and XR for eye testing at Johns Hopkins University School of Medicine. Speaker at AWE USA 2023, the Augmented World Expo.',
         linkedin: 'https://www.linkedin.com/in/sanjit-singh-66374b6a',
       },
@@ -251,6 +252,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     slug: 'cybersecurity',
     name: 'Cybersecurity',
     topic: 'cybersecurity',
+    summary: 'Safety online for families, small businesses and institutions.',
     color: '#0f5e9c',
     panelists: [],
     intro:
@@ -275,6 +277,24 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2244504',
       },
     ],
+    opportunities: [
+      {
+        title: 'Scam protection for families',
+        text: 'Simple warnings and help in Indian languages, for people new to digital payments and for older users.',
+      },
+      {
+        title: 'Security for small businesses',
+        text: 'Protection a shop, clinic or exporter can afford and run without an expert on staff.',
+      },
+      {
+        title: 'Privacy and trust',
+        text: 'Tools that help organisations handle personal data responsibly and show people how it is used.',
+      },
+      {
+        title: 'Skills and careers',
+        text: 'Hands-on practice that prepares students from any town for cybersecurity work.',
+      },
+    ],
     challenges: [
       'What can we design so a first-time internet user can spot a scam before losing money?',
       'What can we build so a small business is as well protected as a large bank?',
@@ -292,6 +312,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     slug: 'deeptech',
     name: 'DeepTech',
     topic: 'deep tech',
+    summary: 'Science and engineering taken from the lab into daily life.',
     color: '#9a4a00',
     panelists: [],
     intro:
@@ -316,6 +337,24 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         url: 'https://yourstory.com/2026/02/govt-includes-deep-tech-startups-in-startup-definition-with-higher-limit-on-years-and-turnover',
       },
     ],
+    opportunities: [
+      {
+        title: 'Clean energy and storage',
+        text: 'Better batteries, materials and power systems for homes, farms and factories.',
+      },
+      {
+        title: 'Robotics and smart manufacturing',
+        text: 'Machines and sensors that make work safer and quality steadier, at a price small factories can pay.',
+      },
+      {
+        title: 'Space, drones and sensing',
+        text: 'Eyes in the sky for farming, disaster response, mapping and infrastructure.',
+      },
+      {
+        title: 'Advanced materials and components',
+        text: 'Critical parts and materials designed and made in India.',
+      },
+    ],
     challenges: [
       'What can we design so far more of the research done in Indian labs reaches the people it could help?',
       'What can we build so India makes critical components it imports today?',
@@ -333,6 +372,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     slug: 'quantum',
     name: 'Quantum',
     topic: 'quantum technology',
+    summary: 'Early science in computing, communication and sensing, put to use.',
     color: '#a21caf',
     panelists: [],
     intro:
@@ -357,6 +397,24 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2250162',
       },
     ],
+    opportunities: [
+      {
+        title: 'Quantum-safe security',
+        text: 'Helping banks, hospitals and public bodies move to encryption that will stand up to quantum computers.',
+      },
+      {
+        title: 'Sensing and measurement',
+        text: 'Highly precise instruments for health, mining, water and navigation.',
+      },
+      {
+        title: 'Software and simulation',
+        text: 'Algorithms and tools for medicines, materials, finance and logistics.',
+      },
+      {
+        title: 'Components and training',
+        text: 'Lab hardware made in India, and hands-on learning for the people who will use it.',
+      },
+    ],
     challenges: [
       'What can we design so India’s bank, health and defence data stays safe even when quantum computers can break today’s codes?',
       'What can we build so new medicines and materials are found in a fraction of the time?',
@@ -374,6 +432,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     slug: 'higher-education',
     name: 'Higher Education',
     topic: 'higher education',
+    summary: 'Learning that leads to skills, work and confidence.',
     color: '#2f55d4',
     panelists: [
       {
@@ -381,8 +440,15 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         role: 'Chief Innovation Officer, 10xGrowth',
         photo: '/venture-studio/david-wittenberg.jpg',
         initials: 'DW',
-        line: '50+ years in innovation across industry and academia, in the US and India.',
-        bio: 'Chief Innovation Officer at 10xGrowth. 50+ years across industry and academia in the US and India; former Professor of Entrepreneurial Innovation in Mumbai; founder of University 4.0 for professors and administrators. Has advised Reliance, Tata Sons, Accenture, Nestlé and SAP on strategy, innovation and Design Thinking.',
+        bio: '50+ years across industry and academia in the US and India; former Professor of Entrepreneurial Innovation in Mumbai; founder of University 4.0 for professors and administrators. Has advised Reliance, Tata Sons, Accenture, Nestlé and SAP on strategy, innovation and Design Thinking.',
+      },
+      {
+        name: 'Prof. Amit Sheth',
+        role: 'Professor, Plaksha University',
+        photo: '/venture-studio/amit-sheth.jpg',
+        initials: 'AS',
+        bio: 'Design practitioner and educator for about three decades, with a focus on inclusive design and design thinking. Founder of Mind’s Eye Design. Helped set up the design institute at Nirma University and led it, and was later Dean of Advancement at Anant National University. MPhil from IIT Bombay, postgraduate in product design from the National Institute of Design, and an engineer from BITS Pilani.',
+        linkedin: 'https://www.linkedin.com/in/amitsheth13',
       },
     ],
     intro:
@@ -407,6 +473,24 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         url: 'https://pib.gov.in/FactsheetDetails.aspx?Id=150983',
       },
     ],
+    opportunities: [
+      {
+        title: 'Learning tied to work',
+        text: 'Projects, apprenticeships and credentials that employers trust.',
+      },
+      {
+        title: 'Access for first-generation students',
+        text: 'Guidance, language support and finance that help more students start college and finish it.',
+      },
+      {
+        title: 'Better tools for teachers',
+        text: 'Ways to prepare, assess and keep learning that give professors more time with students.',
+      },
+      {
+        title: 'Campus innovation',
+        text: 'Help for colleges to turn student and faculty ideas into ventures.',
+      },
+    ],
     challenges: [
       'What can we design that will raise India’s higher education participation rate from 28.4 to 50% by 2035?',
       'What can we create so every graduate leaves college ready to work or to start a venture?',
@@ -424,6 +508,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     slug: 'cancer-care',
     name: 'Cancer Care',
     topic: 'cancer care',
+    summary: 'Good care for every family, from screening to recovery.',
     color: '#c4344c',
     panelists: [
       {
@@ -431,7 +516,6 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         role: 'Consultant Medical Oncologist, S.L. Raheja Hospital',
         photo: '/venture-studio/shivam-singla.jpg',
         initials: 'SS',
-        line: 'Medical oncologist in Mumbai who has treated 20,000+ cancer patients.',
         bio: 'Consultant in Medical Oncology, Hematology and Transplant at S.L. Raheja Hospital (a Fortis associate), Mumbai. MD, DNB Medical Oncology, MRCP (SCE) UK. Has treated 20,000+ cancer patients.',
       },
     ],
@@ -457,6 +541,24 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2239638',
       },
     ],
+    opportunities: [
+      {
+        title: 'Early detection',
+        text: 'Screening that is simple, affordable and close to home.',
+      },
+      {
+        title: 'Guidance through treatment',
+        text: 'Help for families with appointments, travel, costs and second opinions.',
+      },
+      {
+        title: 'Care close to home',
+        text: 'Support for day care centres, home care, nutrition and pain relief.',
+      },
+      {
+        title: 'Life after treatment',
+        text: 'Follow-up, counselling and a way back to work for survivors and caregivers.',
+      },
+    ],
     challenges: [
       'What can we design so far more of India’s estimated 14.6 lakh new cancer cases a year are found at an early stage?',
       'What can we build so a family in a small town gets the same quality of cancer care as a family in a big city?',
@@ -474,6 +576,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     slug: 'logistics',
     name: 'Logistics',
     topic: 'logistics',
+    summary: 'Goods that reach every town cheaper, faster and cleaner.',
     color: '#0e7c86',
     panelists: [
       {
@@ -481,7 +584,6 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         role: 'Co-founder, Cloudhandz',
         photo: '/venture-studio/tamil-rajan.jpg',
         initials: 'TR',
-        line: '35+ years in express logistics, e-commerce supply chain and aviation.',
         bio: 'Mumbai-based logistics and supply chain veteran with 35+ years in express logistics, e-commerce supply chain and aviation. Co-founder of Cloudhandz, earlier co-founded LexCare Global. ISO-certified auditor, IATA Dangerous Goods practitioner, trained in Six Sigma, Kaizen and 5S. Has mentored 20+ startups, one a unicorn, and advises CEOs and leadership teams.',
       },
     ],
@@ -507,6 +609,24 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2168995',
       },
     ],
+    opportunities: [
+      {
+        title: 'Small-town delivery',
+        text: 'Shared routes and local hubs that make delivery worthwhile outside big cities.',
+      },
+      {
+        title: 'Cold chain',
+        text: 'Affordable cooling for food and medicine, from the first kilometre to the last.',
+      },
+      {
+        title: 'Better trips for truckers',
+        text: 'Return loads, fair payment, and safer and healthier working lives.',
+      },
+      {
+        title: 'Cleaner movement',
+        text: 'Electric fleets, smarter packing and less waste in every shipment.',
+      },
+    ],
     challenges: [
       'What can we design that brings India’s logistics cost, 7.97% of GDP today, down further?',
       'What can we build so a shop in a small town gets its stock as fast and as cheaply as a big-city store?',
@@ -524,6 +644,7 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     slug: 'agriculture',
     name: 'Agriculture',
     topic: 'agriculture',
+    summary: 'Farming that pays, lasts and wastes less.',
     color: '#2e7d32',
     panelists: [],
     intro:
@@ -548,6 +669,24 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2151371',
       },
     ],
+    opportunities: [
+      {
+        title: 'Less loss after harvest',
+        text: 'Storage, sorting and processing close to the farm.',
+      },
+      {
+        title: 'Water and soil',
+        text: 'Affordable ways to measure, save and restore what every crop depends on.',
+      },
+      {
+        title: 'Fair markets and finance',
+        text: 'Price information, direct buyers, and credit or insurance that suits small farms.',
+      },
+      {
+        title: 'New income for farm families',
+        text: 'Value-added products, farm tourism and allied work such as dairy and fisheries.',
+      },
+    ],
     challenges: [
       'What can we design so a family farming less than two hectares earns a steady, dignified income?',
       'What can we build so far less of each harvest is lost between the field and the market?',
@@ -562,8 +701,6 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
       'A venture already serving paying farmer groups in one district, ready to work with groups in three more.',
   },
 };
-
-export const PANEL_SIZE = 5;
 
 /** The 20 venture types from the SaSarjan 200 business ideas deck, easiest to toughest. */
 export const VENTURE_LEVELS = [
@@ -670,6 +807,6 @@ export const FAQ = [
   ],
   [
     'How can I join as a panelist or CoCreator?',
-    'Each cohort has room for 5 panelists, all with equal standing, and we welcome funders, partners and mentors too. Use the “Join as a panelist or CoCreator” form.',
+    'Use the “Join as a panelist or CoCreator” form. We welcome experts to every panel, along with funders, partners and mentors.',
   ],
 ] as const;

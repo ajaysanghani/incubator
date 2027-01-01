@@ -43,7 +43,7 @@ test('the home page links to Bharat SaSarjan', async ({ page }) => {
 
 test('studio page links to each cohort page', async ({ page }) => {
   await page.goto(BASE);
-  await page.getByRole('link', { name: 'See the Logistics cohort' }).click();
+  await page.getByRole('link', { name: 'See cohort: Logistics' }).click();
   await expect(page).toHaveURL(`${BASE}/logistics`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Logistics cohort');
 });

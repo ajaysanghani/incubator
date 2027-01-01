@@ -19,7 +19,6 @@ import {
   COHORT_GROUPS,
   COHORT_SLUGS,
   CTAS,
-  PANEL_SIZE,
   STUDIO_NAME,
   STUDIO_PATH,
   cohortSlug,
@@ -62,7 +61,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CohortPage({ params }: Props) {
   const c = await load(params);
   if (!c) notFound();
-  const openSeats = PANEL_SIZE - c.panelists.length;
   const group = COHORT_GROUPS.find((g) => (g.slugs as readonly string[]).includes(c.slug));
   const forCohort = (cta: (typeof CTAS)['incubation']) => ({
     ...cta,
@@ -114,34 +112,29 @@ export default async function CohortPage({ params }: Props) {
         </div>
       </section>
 
-      {c.opportunities && (
-        <section aria-labelledby="opportunities">
-          <div className={`${wrap} pt-14 sm:pt-20`}>
-            <h2 id="opportunities" className={h2}>
-              Opportunities in {c.topic}
-            </h2>
-            <p className="mt-3 max-w-2xl text-muted">
-              Places where a new venture could start. Use them as a spark, not a limit.
-            </p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {c.opportunities.map((o) => (
-                <li key={o.title} className="rounded-2xl border border-line p-5">
-                  <h3 className="text-lg font-bold">{o.title}</h3>
-                  <p className="mt-2">{o.text}</p>
-                  {o.source && (
-                    <a
-                      href={o.source.url}
-                      className="mt-2 inline-block text-sm text-muted underline"
-                    >
-                      Source: {o.source.label}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      <section aria-labelledby="opportunities">
+        <div className={`${wrap} pt-14 sm:pt-20`}>
+          <h2 id="opportunities" className={h2}>
+            Opportunities in {c.topic}
+          </h2>
+          <p className="mt-3 max-w-2xl text-muted">
+            Places where a new venture could start. Use them as a spark, not a limit.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {c.opportunities.map((o) => (
+              <li key={o.title} className="rounded-2xl border border-line p-5">
+                <h3 className="text-lg font-bold">{o.title}</h3>
+                <p className="mt-2">{o.text}</p>
+                {o.source && (
+                  <a href={o.source.url} className="mt-2 inline-block text-sm text-muted underline">
+                    Source: {o.source.label}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section aria-labelledby="challenges">
         <div className={`${wrap} py-14 sm:py-20`}>
@@ -176,10 +169,10 @@ export default async function CohortPage({ params }: Props) {
       <section aria-labelledby="panel">
         <div className={`${wrap} py-14 sm:py-20`}>
           <h2 id="panel" className={h2}>
-            Your panel
+            {c.panelists.length ? 'Meet the panel' : 'Join the panel'}
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            A panel has {PANEL_SIZE} seats, and every panelist has equal standing.
+            Panelists listen, ask good questions, mentor teams and open doors.
           </p>
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {c.panelists.map((p) => (
@@ -204,11 +197,9 @@ export default async function CohortPage({ params }: Props) {
               </li>
             ))}
             <li className="flex flex-col items-start gap-3 rounded-2xl border-2 border-dashed border-line p-6">
-              <h3 className="text-xl font-bold">
-                {c.panelists.length ? `${openSeats} open seats` : 'This panel is forming now'}
-              </h3>
+              <h3 className="text-xl font-bold">We’re inviting panelists</h3>
               <p className="text-muted">
-                Do you know {c.topic} well? Take a seat and help founders build for Bharat.
+                Do you know {c.topic} well? Join the panel and help founders build for Bharat.
               </p>
               <CtaButton cta={CTAS.panelist} />
             </li>
