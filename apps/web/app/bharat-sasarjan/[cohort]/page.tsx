@@ -185,6 +185,7 @@ export default async function CohortPage({ params }: Props) {
                   <h3 className="font-wide text-2xl font-bold">{p.name}</h3>
                   <p className="font-semibold text-(--c)">{p.role}</p>
                   <p className="mt-3">{p.bio}</p>
+                  {p.note && <p className="mt-3 font-bold">{p.note}</p>}
                   {p.linkedin && (
                     <a
                       href={p.linkedin}

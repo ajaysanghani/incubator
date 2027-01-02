@@ -61,6 +61,8 @@ export interface Panelist {
   photo: string | null;
   initials: string;
   bio: string;
+  /** A disclosure readers must not miss, shown in bold under the bio. */
+  note?: string;
   linkedin?: string;
 }
 
@@ -165,10 +167,10 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
     panelists: [
       {
         name: 'Sanjit Singh',
-        role: 'XR engineer and researcher',
+        role: 'XR developer, Booz Allen Hamilton',
         photo: '/venture-studio/sanjit-singh.jpg',
         initials: 'SS',
-        bio: 'Computer science graduate of Rutgers University. Co-founded XBoost, a startup linking exoskeletons with XR for stroke rehabilitation, funded through NSF I-Corps. Led a project on AR displays for lunar exploration in NASA’s SUITS challenge, and interned with the SUITS team at NASA Johnson Space Center. Has also worked on AR for skull surgery at Hoth Intelligence and XR for eye testing at Johns Hopkins University School of Medicine. Speaker at AWE USA 2023, the Augmented World Expo.',
+        bio: 'XR developer on the physical AI team at Booz Allen Hamilton and a computer science graduate of Rutgers University. Co-founded XBoost, a startup linking exoskeletons with XR for stroke rehabilitation, funded through NSF I-Corps. Then became a Catalyst Fellow with MIT, exploring unmet medical needs in upper-arm stroke rehabilitation, and was the very first undergraduate selected for the prestigious fellowship. Led a project on AR displays for lunar exploration in NASA’s SUITS challenge, and interned with the SUITS team at NASA Johnson Space Center. Has also worked on AR for skull surgery at Hoth Intelligence and XR for eye testing at Johns Hopkins University School of Medicine.',
         linkedin: 'https://www.linkedin.com/in/sanjit-singh-66374b6a',
       },
     ],
@@ -517,6 +519,14 @@ export const COHORTS: Record<CohortSlug, Cohort> = {
         photo: '/venture-studio/shivam-singla.jpg',
         initials: 'SS',
         bio: 'Consultant in Medical Oncology, Hematology and Transplant at S.L. Raheja Hospital (a Fortis associate), Mumbai. MD, DNB Medical Oncology, MRCP (SCE) UK. Has treated 20,000+ cancer patients.',
+      },
+      {
+        name: 'Sachin Deshmukh',
+        role: 'Integrative medicine and wellness',
+        photo: '/venture-studio/sachin-deshmukh.jpg',
+        initials: 'SD',
+        bio: 'Trained as a physician in India, with several degrees and diplomas in holistic medicine, homeopathy, Ayurveda and yoga therapy. His expertise also covers integrative medicine and wellness, and lifestyle, mind-body, culinary and precision medicine. He practised medicine for over a decade in India, where he headed the Department of Natural Therapy and Yogic Sciences at a general and cancer hospital in Pune alongside his private practice. Born into a family of yoga masters, he trained under several monks and has been exposed to diverse Vedic traditions and philosophies. He is affiliated with various community-based and academic organisations, and tailors his approach to the specific needs of his students and clients.',
+        note: 'He is not a licensed physician in the USA.',
       },
     ],
     intro:
