@@ -89,19 +89,19 @@ const SISTER_HOSTS = [
   'https://10xgrowth.com',
   'https://www.sevapremi.com',
   'https://itvidya.com',
-  'https://incubator.in',
   'https://nanhasitara.com',
 ];
 
-test('the shared footer keeps the consent statement and marks this site', async ({ page }) => {
+test('the shared footer keeps the consent statement and the site links', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('region', { name: 'About Incubator.in' })).toContainText(
-    'published only with the listed organization',
-  );
-  const footer = page.locator('footer .swc-footer');
-  await expect(footer).toHaveClass(/swc-footer--band/);
-  await expect(footer).not.toHaveClass(/swc-footer--condensed/);
-  await expect(footer).toContainText('You are here');
+  const footer = page.locator('footer.swc-footer');
+  await expect(footer).toHaveClass(/swc-footer--lean/);
+  await expect(footer).toContainText('published only with the listed organization');
+  const siteLinks = footer.getByRole('navigation', { name: 'Incubator.in' });
+  for (const path of ['/', '/i2ii', '/ideabank', '/bharat-sasarjan']) {
+    await expect(siteLinks.locator(`a[href="${path}"]`)).toBeVisible();
+  }
+  await expect(footer.getByRole('link', { name: 'About the ecosystem' })).toBeVisible();
   for (const host of SISTER_HOSTS) {
     await expect(footer.locator(`a[href="${host}"]`).first()).toBeAttached();
   }
@@ -109,7 +109,9 @@ test('the shared footer keeps the consent statement and marks this site', async 
   await expect(page.getByRole('link', { name: /Become a CoCreator/i })).toHaveCount(0);
 });
 
-test('/ecosystem renders the eight sections with a condensed footer', async ({ page }) => {
+test('/ecosystem renders the eight sections and its footer does not link to itself', async ({
+  page,
+}) => {
   await page.goto('/ecosystem');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page).toHaveTitle(/CoCreating the Future, Together · Incubator\.in$/);
@@ -119,7 +121,8 @@ test('/ecosystem renders the eight sections with a condensed footer', async ({ p
   }
   await expect(page.locator('#swc-cocreator')).toBeVisible();
   await expect(page.locator('#swc-closing')).toBeVisible();
-  await expect(page.locator('footer .swc-footer')).toHaveClass(/swc-footer--condensed/);
+  await expect(page.locator('footer.swc-footer')).toBeVisible();
+  await expect(page.locator('footer a[href="/ecosystem"]')).toHaveCount(0);
   const taglines = await page.evaluate(
     () => document.body.innerText.split('CoCreating the Future, Together.').length - 1,
   );
@@ -134,7 +137,7 @@ test('/ecosystem renders the eight sections with a condensed footer', async ({ p
 test('unknown pages still get the site footer', async ({ page }) => {
   expect((await page.goto('/no-such-page'))?.status()).toBe(404);
   await expect(page.getByRole('main')).toContainText('Page not found');
-  await expect(page.locator('footer .swc-footer')).toHaveCount(1);
+  await expect(page.locator('footer.swc-footer')).toHaveCount(1);
 });
 
 test('the home page pitches the virtual incubator and leads to I2II', async ({ page }) => {
